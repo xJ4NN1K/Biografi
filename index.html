@@ -90,7 +90,17 @@
     transform: translateY(-4px);
   }
 
-  /* --- STATUS BUBBLE (Thought Bubble) --- */
+  /* --- SKIN VIEW: exakt dein iframe, oben rechts auf der Box --- */
+  .skinview-float {
+    position: absolute;
+    top: -280px;
+    right: -140px;
+    z-index: 4;
+    pointer-events: auto;
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+  }
+
+  /* --- STATUS BUBBLE --- */
   .status-bubble-wrapper {
     --repel-x: 0px;
     --repel-y: 0px;
@@ -168,7 +178,7 @@
     display: none;
   }
 
-  /* --- LIQUID GLASS FRAME (VERSTÄRKT) --- */
+  /* --- LIQUID GLASS FRAME --- */
   .fx-layer {
     position: relative;
     filter: contrast(1.15) brightness(1.02);
@@ -250,26 +260,6 @@
     pointer-events: none;
     opacity: 0.9;
     mix-blend-mode: overlay;
-  }
-
-  /* --- SKINVIEW: NACKTES iframe, KEIN Background, KEIN Rahmen.
-     Schwebt OBEN RECHTS AUF der Glas-Box, ragt über den Rand hinaus. */
-  .skinview-float {
-    position: absolute;
-    top: -260px;
-    right: -150px;
-    width: 420px;
-    height: 560px;
-    z-index: 4;
-    border: 0;
-    background: transparent;
-    pointer-events: auto;
-    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .profile-wrapper:hover .skinview-float {
-    transform: translateY(-4px) scale(1.015);
   }
 
   .avatar-container {
@@ -601,30 +591,6 @@
     transform: translateX(3px);
   }
 
-  @media (max-width: 1100px) {
-    .skinview-float {
-      transform: scale(0.85);
-      transform-origin: top right;
-      top: -220px;
-      right: -110px;
-    }
-    .profile-wrapper:hover .skinview-float {
-      transform: scale(0.87);
-    }
-  }
-
-  @media (max-width: 900px) {
-    .skinview-float {
-      transform: scale(0.7);
-      transform-origin: top right;
-      top: -180px;
-      right: -80px;
-    }
-    .profile-wrapper:hover .skinview-float {
-      transform: scale(0.72);
-    }
-  }
-
   @media (max-width: 740px) {
     body {
       padding: 84px 0 0 0;
@@ -656,13 +622,8 @@
       flex: 1 1 100%;
     }
     .skinview-float {
-      transform: scale(0.55);
-      transform-origin: top right;
-      top: -150px;
-      right: -40px;
-    }
-    .profile-wrapper:hover .skinview-float {
-      transform: scale(0.57);
+      top: -200px;
+      right: -60px;
     }
   }
 </style>
@@ -684,16 +645,16 @@
 
   <div class="profile-wrapper">
 
-    <!-- SkinView: nacktes iframe, KEIN Background, KEIN Rahmen, schwebt oben rechts AUF der Box -->
+    <!-- Exakt dein iframe – oben rechts auf der Box -->
     <iframe
-      src="https://norisk-viewframe-studio.onrender.com/?player=_j4nn1k&embed=1&transparent=1"
+      class="skinview-float"
+      src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&embed=1&bg=transparent"
       width="420"
       height="560"
       title="Minecraft ViewFrame"
       loading="lazy"
       allow="autoplay"
       style="border:0;background:transparent"
-      class="skinview-float"
     ></iframe>
 
     <!-- Thought-Bubble -->
