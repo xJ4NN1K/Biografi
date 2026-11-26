@@ -235,7 +235,6 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-    z-index: 1;
   }
 
   .liquid-glass-frame::before {
@@ -251,46 +250,27 @@
     pointer-events: none;
     opacity: 0.9;
     mix-blend-mode: overlay;
-    z-index: 0;
   }
 
-  /* --- SKINVIEW (3D Render) OBEN RECHTS AUF DER BOX --- */
-  .skinview-container {
+  /* --- SKINVIEW: FLOATET OBEN RECHTS ÜBER DER BOX ---
+     Kein Container, kein Background, kein Rahmen – nur das nackte iframe.
+     Liegt visuell "auf" der Glas-Box und ragt oben rechts über den Rand hinaus. */
+  .skinview-float {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 132px;
-    height: 182px;
-    z-index: 3;
-    border-radius: 24px;
-    overflow: hidden;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.35),
-      inset 0 1px 1px rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(12px) saturate(160%);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-  }
-
-  .skinview-container:hover {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow:
-      0 16px 34px rgba(0, 0, 0, 0.45),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
-  }
-
-  .skinview-container iframe {
-    width: 100%;
-    height: 100%;
+    top: -160px;
+    right: -10px;
+    width: 240px;
+    height: 320px;
+    z-index: 4;
     border: 0;
-    display: block;
     background: transparent;
+    pointer-events: auto;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .profile-wrapper:hover .skinview-float {
+    transform: translateY(-4px) scale(1.02);
   }
 
   .avatar-container {
@@ -374,8 +354,6 @@
     letter-spacing: -0.02em;
     margin-bottom: 12px;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    position: relative;
-    z-index: 1;
   }
 
   .status-pill {
@@ -390,8 +368,6 @@
     color: rgba(255, 255, 255, 0.85);
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
-    position: relative;
-    z-index: 1;
   }
 
   .status-pill-dot {
@@ -432,8 +408,6 @@
       inset 0 1px 1px rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    position: relative;
-    z-index: 1;
   }
 
   .rpc-card.active {
@@ -507,8 +481,6 @@
     flex-wrap: wrap;
     gap: 10px;
     width: 100%;
-    position: relative;
-    z-index: 1;
   }
 
   .glass-link-button {
@@ -660,20 +632,18 @@
     .glass-link-button {
       flex: 1 1 100%;
     }
-    /* SkinView kleiner auf Mobile */
-    .skinview-container {
-      top: 12px;
-      right: 12px;
-      width: 96px;
-      height: 138px;
-      border-radius: 18px;
+    /* SkinView auf Mobile kleiner, weiterhin frei schwebend oben rechts */
+    .skinview-float {
+      top: -120px;
+      right: -6px;
+      width: 170px;
+      height: 230px;
     }
   }
 </style>
 </head>
 <body>
 
-  <!-- SVG Filter für die Displacement-Map -->
   <svg style="position: absolute; width: 0; height: 0; pointer-events: none;" aria-hidden="true">
     <filter id="liquid-glass-distortion" x="-20%" y="-20%" width="140%" height="140%">
       <feImage href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01' numOctaves='3' result='noise'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E" result="map" />
@@ -688,7 +658,19 @@
   </div>
 
   <div class="profile-wrapper">
-    
+
+    <!-- NEU: SkinView frei schwebend – NACKTES iframe, KEIN Background, KEIN Container, KEIN Rahmen.
+         Positioniert OBEN RECHTS, ragt über die Glas-Box hinaus, liegt "auf" der Box. -->
+    <iframe
+      class="skinview-float"
+      src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&embed=1&bg=transparent"
+      frameborder="0"
+      scrolling="no"
+      loading="lazy"
+      title="3D Skin Viewer"
+      allowfullscreen
+    ></iframe>
+
     <!-- Thought-Bubble -->
     <div class="status-bubble-wrapper" id="statusBubbleWrapper">
       <div class="thought-bubble">
@@ -720,19 +702,6 @@
 
     <div class="fx-layer">
       <main class="liquid-glass-frame" id="glassFrame">
-
-        <!-- NEU: 3D SkinView oben rechts auf der Box -->
-        <div class="skinview-container">
-          <iframe
-            src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&embed=1&bg=transparent"
-            frameborder="0"
-            scrolling="no"
-            loading="lazy"
-            title="3D Skin Viewer"
-            allowfullscreen
-          ></iframe>
-        </div>
-
         <h1>J4NN1K</h1>
 
         <div class="status-pill">
