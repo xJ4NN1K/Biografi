@@ -5,15 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J4NN1K – Liquid Glass Profil</title>
 <style>
-  :root {
-    --status-color: #747f8d;
-  }
+  :root { --status-color: #747f8d; }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     min-height: 100vh;
@@ -44,36 +38,27 @@
     opacity: 0.85;
     animation: float 14s infinite ease-in-out alternate;
   }
-
   .orb-1 {
-    width: 450px;
-    height: 450px;
+    width: 450px; height: 450px;
     background: linear-gradient(135deg, #007aff, #5856d6);
-    top: 15%;
-    left: 25%;
+    top: 15%; left: 25%;
   }
-
   .orb-2 {
-    width: 380px;
-    height: 380px;
+    width: 380px; height: 380px;
     background: linear-gradient(135deg, #ff2d55, #ff9500);
-    bottom: 15%;
-    right: 25%;
+    bottom: 15%; right: 25%;
     animation-delay: -5s;
   }
-
   .orb-3 {
-    width: 300px;
-    height: 300px;
+    width: 300px; height: 300px;
     background: linear-gradient(135deg, #34c759, #30b0c7);
-    top: 45%;
-    left: 45%;
+    top: 45%; left: 45%;
     animation-delay: -9s;
   }
 
   @keyframes float {
-    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-    50% { transform: translate(40px, -60px) scale(1.1) rotate(15deg); }
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50%  { transform: translate(40px, -60px) scale(1.1) rotate(15deg); }
     100% { transform: translate(-30px, 40px) scale(0.95) rotate(-10deg); }
   }
 
@@ -83,102 +68,23 @@
     width: 100%;
     max-width: 700px;
     margin-top: 65px;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .profile-wrapper:hover {
-    transform: translateY(-4px);
-  }
-
-  /* --- SKIN VIEW: nacktes iframe, oben rechts auf der Box --- */
   .skinview-float {
     position: absolute;
     top: -280px;
     right: -140px;
+    width: 420px;
+    height: 560px;
     z-index: 4;
     pointer-events: auto;
-    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+    border: 0;
+    background: transparent;
+    transform-origin: top right;
+    transform: scale(1);
+    filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5));
   }
 
-  /* --- STATUS BUBBLE --- */
-  .status-bubble-wrapper {
-    --repel-x: 0px;
-    --repel-y: 0px;
-    --repel-rot: 0deg;
-
-    display: none;
-    position: absolute;
-    top: -85px;
-    right: 28px;
-    z-index: 5;
-    max-width: 240px;
-    transform: translate3d(var(--repel-x), var(--repel-y), 0) rotate(var(--repel-rot));
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    will-change: transform;
-  }
-
-  .status-bubble-wrapper.active {
-    display: block;
-  }
-
-  .thought-bubble {
-    position: relative;
-    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.4)) 
-            drop-shadow(0 0 0 1.5px rgba(255, 255, 255, 0.8))
-            drop-shadow(0 0 16px rgba(255, 255, 255, 0.15));
-  }
-
-  .bubble-body {
-    position: relative;
-    padding: 12px 18px;
-    background: #ffffff;
-    color: #0e1118;
-    border-radius: 24px;
-    text-align: left;
-    z-index: 2;
-  }
-
-  .tail {
-    position: absolute;
-    background: #ffffff;
-    border-radius: 50%;
-    z-index: 1;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    will-change: transform;
-  }
-
-  .t1 { width: 18px; height: 18px; bottom: -12px; left: 32px; }
-  .t2 { width: 10px; height: 10px; bottom: -24px; left: 18px; }
-  .t3 { width: 5px; height: 5px; bottom: -34px; left: 8px; }
-
-  .status-bubble-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .status-bubble-emoji-img {
-    width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; display: none;
-  }
-
-  .status-bubble-emoji-text {
-    font-size: 15px; line-height: 1; flex-shrink: 0; display: none;
-  }
-
-  .status-bubble-main {
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-
-  .status-bubble-sub {
-    margin-top: 4px; font-size: 11.5px; font-weight: 500; line-height: 1.25;
-    color: #555d70; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    display: none;
-  }
-
-  /* --- LIQUID GLASS FRAME --- */
   .fx-layer {
     position: relative;
     filter: contrast(1.15) brightness(1.02);
@@ -193,36 +99,27 @@
     border-radius: 46px;
     corner-shape: squircle;
     overflow: hidden;
-
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.04) 40%,
-      rgba(255, 255, 255, 0.10) 70%,
-      rgba(255, 255, 255, 0.02) 100%
-    );
+    background: linear-gradient(145deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.10) 70%, rgba(255,255,255,0.02) 100%);
     backdrop-filter: url(#liquid-glass-distortion) blur(60px) saturate(220%) contrast(110%);
     -webkit-backdrop-filter: url(#liquid-glass-distortion) blur(60px) saturate(220%) contrast(110%);
-    
-    box-shadow: 
-      0 35px 70px rgba(0, 0, 0, 0.5),
-      0 15px 30px rgba(0, 0, 0, 0.3),
-      inset 0 2px 4px rgba(255, 255, 255, 0.5),
-      inset 0 -2px 6px rgba(0, 0, 0, 0.4),
-      inset 0 0 20px rgba(255, 255, 255, 0.1),
-      0 0 40px rgba(255, 255, 255, 0.05);
-      
+    box-shadow:
+      0 35px 70px rgba(0,0,0,0.5),
+      0 15px 30px rgba(0,0,0,0.3),
+      inset 0 2px 4px rgba(255,255,255,0.5),
+      inset 0 -2px 6px rgba(0,0,0,0.4),
+      inset 0 0 20px rgba(255,255,255,0.1),
+      0 0 40px rgba(255,255,255,0.05);
     transition: box-shadow 0.4s ease, backdrop-filter 0.4s ease;
   }
 
   .profile-wrapper:hover .liquid-glass-frame {
-    box-shadow: 
-      0 45px 90px rgba(0, 0, 0, 0.6),
-      0 20px 40px rgba(0, 0, 0, 0.35),
-      inset 0 2px 6px rgba(255, 255, 255, 0.6),
-      inset 0 -2px 8px rgba(0, 0, 0, 0.45),
-      inset 0 0 30px rgba(255, 255, 255, 0.15),
-      0 0 50px rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 45px 90px rgba(0,0,0,0.6),
+      0 20px 40px rgba(0,0,0,0.35),
+      inset 0 2px 6px rgba(255,255,255,0.6),
+      inset 0 -2px 8px rgba(0,0,0,0.45),
+      inset 0 0 30px rgba(255,255,255,0.15),
+      0 0 50px rgba(255,255,255,0.08);
     backdrop-filter: url(#liquid-glass-distortion) blur(65px) saturate(240%) contrast(115%);
     -webkit-backdrop-filter: url(#liquid-glass-distortion) blur(65px) saturate(240%) contrast(115%);
   }
@@ -234,13 +131,7 @@
     border-radius: inherit;
     corner-shape: inherit;
     padding: 2px;
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.2) 35%,
-      rgba(255, 255, 255, 0.05) 60%,
-      rgba(255, 255, 255, 0.4) 100%
-    );
+    background: linear-gradient(145deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.2) 35%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.4) 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -251,12 +142,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      circle at var(--mouse-x, 30%) var(--mouse-y, 20%),
-      rgba(255, 255, 255, 0.35) 0%,
-      rgba(255, 255, 255, 0.05) 40%,
-      transparent 70%
-    );
+    background: radial-gradient(circle at var(--mouse-x, 30%) var(--mouse-y, 20%), rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.05) 40%, transparent 70%);
     pointer-events: none;
     opacity: 0.9;
     mix-blend-mode: overlay;
@@ -288,12 +174,12 @@
     overflow: hidden;
     border-radius: 50%;
     background-color: #121520;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 
-      0 22px 42px rgba(0, 0, 0, 0.48),
-      0 0 0 6px rgba(255, 255, 255, 0.08),
-      inset 0 3px 4px rgba(255, 255, 255, 0.8),
-      inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+    border: 1.5px solid rgba(255,255,255,0.6);
+    box-shadow:
+      0 22px 42px rgba(0,0,0,0.48),
+      0 0 0 6px rgba(255,255,255,0.08),
+      inset 0 3px 4px rgba(255,255,255,0.8),
+      inset 0 -3px 5px rgba(0,0,0,0.35);
     transition: box-shadow 0.4s ease;
   }
 
@@ -302,13 +188,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgba(255, 255, 255, 0.03) 45%,
-      transparent 60%,
-      rgba(255, 255, 255, 0.15) 100%
-    );
+    background: linear-gradient(145deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.03) 45%, transparent 60%, rgba(255,255,255,0.15) 100%);
     pointer-events: none;
   }
 
@@ -331,9 +211,7 @@
     border-radius: 50%;
     background-color: var(--status-color);
     border: 3.5px solid #131620;
-    box-shadow: 
-      0 4px 12px rgba(0, 0, 0, 0.45),
-      0 0 12px var(--status-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 0 12px var(--status-color);
     transition: background-color 0.35s ease, box-shadow 0.35s ease;
   }
 
@@ -341,37 +219,14 @@
     font-size: 28px;
     font-weight: 600;
     letter-spacing: -0.02em;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4px 12px;
-    margin-bottom: 16px;
-    border-radius: 9999px;
-    font-size: 12px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .status-pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--status-color);
-    box-shadow: 0 0 8px var(--status-color);
-    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
   }
 
   p {
     font-size: 15px;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255,255,255,0.85);
     margin-bottom: 18px;
     min-height: 24px;
   }
@@ -386,22 +241,13 @@
     padding: 10px 14px;
     border-radius: 20px;
     text-align: left;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.04) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 
-      0 10px 24px rgba(0, 0, 0, 0.2),
-      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 100%);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.35);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
-
-  .rpc-card.active {
-    display: flex;
-  }
+  .rpc-card.active { display: flex; }
 
   .rpc-artwork {
     position: relative;
@@ -415,8 +261,8 @@
     height: 100%;
     border-radius: 12px;
     object-fit: cover;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
   }
 
   .rpc-small-img {
@@ -442,7 +288,7 @@
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255,255,255,0.55);
     font-weight: 600;
     margin-bottom: 2px;
   }
@@ -458,7 +304,7 @@
 
   .rpc-subtitle {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255,255,255,0.72);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -487,16 +333,10 @@
     white-space: nowrap;
     border-radius: 9999px;
     overflow: hidden;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18) 0%,
-      rgba(255, 255, 255, 0.06) 100%
-    );
+    background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%);
     backdrop-filter: blur(18px) saturate(180%);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
-    box-shadow: 
-      0 8px 20px rgba(0, 0, 0, 0.22),
-      inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.55);
     transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -506,12 +346,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.65),
-      rgba(255, 255, 255, 0.12) 50%,
-      rgba(255, 255, 255, 0.3)
-    );
+    background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.3));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -519,20 +354,12 @@
   }
 
   .glass-link-button:hover {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(255, 255, 255, 0.12) 100%
-    );
+    background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
     transform: translateY(-2px) scale(1.015);
-    box-shadow: 
-      0 12px 26px rgba(0, 0, 0, 0.3),
-      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.75);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.3), inset 0 1.5px 1.5px rgba(255,255,255,0.75);
   }
 
-  .glass-link-button:active {
-    transform: scale(0.98);
-  }
+  .glass-link-button:active { transform: scale(0.98); }
 
   .btn-icon {
     display: flex;
@@ -541,22 +368,18 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.25);
     flex-shrink: 0;
     transition: transform 0.28s ease, background 0.28s ease;
   }
 
   .glass-link-button:hover .btn-icon {
     transform: scale(1.08);
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(255,255,255,0.22);
   }
 
-  .btn-icon svg {
-    width: 15px;
-    height: 15px;
-    fill: #ffffff;
-  }
+  .btn-icon svg { width: 15px; height: 15px; fill: #ffffff; }
 
   .btn-label {
     display: inline-flex;
@@ -568,9 +391,7 @@
     text-overflow: ellipsis;
   }
 
-  .btn-dot {
-    opacity: 0.65;
-  }
+  .btn-dot { opacity: 0.65; }
 
   .btn-arrow {
     margin-left: auto;
@@ -591,40 +412,179 @@
     transform: translateX(3px);
   }
 
-  @media (max-width: 740px) {
-    body {
-      padding: 84px 0 0 0;
-      align-items: flex-start;
-    }
-    .liquid-bg {
-      display: none;
-    }
-    .profile-wrapper {
-      max-width: 100%;
-      margin-top: 74px;
-    }
-    .fx-layer {
-      filter: none;
-    }
+  /* ===================== RESPONSIVE ===================== */
+
+  /* TV / 4K */
+  @media (min-width: 2200px) {
+    .profile-wrapper { max-width: 900px; }
+    .skinview-float { top: -330px; right: -190px; transform: scale(1.3); }
+    h1 { font-size: 36px; }
+    p { font-size: 18px; }
+    .avatar-container { width: 180px; height: 180px; top: -90px; }
+    .discord-status-dot { width: 32px; height: 32px; }
+    .liquid-glass-frame { padding: 118px 42px 46px 42px; border-radius: 52px; }
+    .glass-link-button { font-size: 15.5px; padding: 10px 18px 10px 10px; }
+    .btn-icon { width: 32px; height: 32px; }
+    .btn-icon svg { width: 17px; height: 17px; }
+    .rpc-card { max-width: 520px; padding: 12px 16px; }
+    .rpc-artwork { width: 52px; height: 52px; }
+    .rpc-title { font-size: 15px; }
+    .rpc-subtitle { font-size: 13px; }
+  }
+
+  /* Großer Desktop / TV Full HD */
+  @media (min-width: 1600px) and (max-width: 2199px) {
+    .profile-wrapper { max-width: 800px; }
+    .skinview-float { top: -300px; right: -160px; transform: scale(1.1); }
+  }
+
+  /* Tablet quer / kleiner Laptop */
+  @media (max-width: 1100px) {
+    .skinview-float { top: -255px; right: -80px; transform: scale(0.85); }
+  }
+
+  /* Tablet hoch */
+  @media (max-width: 900px) {
+    .skinview-float { top: -235px; right: -30px; transform: scale(0.72); }
+  }
+
+  /* ========== HANDY QUER (Landscape) ========== */
+  @media (max-width: 740px) and (orientation: landscape) {
+    body { padding: 60px 16px 40px; }
+    .liquid-bg { display: none; }
+    .profile-wrapper { max-width: 100%; margin-top: 60px; }
+    .fx-layer { filter: none; }
     .liquid-glass-frame {
-      border-radius: 36px 36px 0 0;
+      border-radius: 32px;
       background: #121520;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
-    .status-bubble-wrapper {
-      top: -90px;
-      right: 16px;
-      max-width: 190px;
+    .skinview-float { top: -200px; right: -40px; transform: scale(0.6); }
+    .glass-link-button { flex: 1 1 100%; min-width: 0; }
+    .links-container { gap: 8px; }
+  }
+
+  /* ========== HANDY HOCHKANT (Portrait) – EIGENES LAYOUT ========== */
+  @media (max-width: 740px) and (orientation: portrait) {
+    body {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 14px 32px;
+    }
+    .liquid-bg { display: none; }
+
+    .profile-wrapper {
+      max-width: 100%;
+      width: 100%;
+      margin-top: 0;
+      padding-top: 300px; /* Platz für den skalierten Skin */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fx-layer {
+      filter: none;
+      width: 100%;
+    }
+
+    /* Skin: zentriert, skaliert, statisch */
+    .skinview-float {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%) scale(0.55);
+      transform-origin: center top;
+      z-index: 1;
+    }
+
+    /* Avatar mittig in den Flow, ragt in die Karte */
+    .avatar-container {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      margin: 0 auto -64px;
+      z-index: 3;
+    }
+    .profile-wrapper:hover .avatar-container {
+      transform: none;
+    }
+
+    /* Karte: eigenes Mobile-Design */
+    .liquid-glass-frame {
+      padding: 88px 24px 32px;
+      border-radius: 36px;
+      background: linear-gradient(160deg, #1b1f30 0%, #121520 100%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 -1px 0 rgba(0,0,0,0.4);
+    }
+    .liquid-glass-frame::after {
+      background: linear-gradient(145deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.15) 100%);
+    }
+    .liquid-glass-frame::before {
+      opacity: 0.3;
+    }
+
+    h1 { font-size: 26px; margin-bottom: 12px; }
+    p { font-size: 14.5px; }
+
+    .rpc-card { max-width: 100%; margin-bottom: 18px; }
+
+    .links-container {
+      flex-direction: column;
+      gap: 10px;
     }
     .glass-link-button {
       flex: 1 1 100%;
+      min-width: 0;
+      width: 100%;
+      padding: 10px 16px 10px 10px;
+      font-size: 14px;
     }
-    .skinview-float {
-      top: -200px;
-      right: -60px;
+    .btn-icon { width: 30px; height: 30px; }
+    .btn-icon svg { width: 16px; height: 16px; }
+  }
+
+  /* ========== KLEINES HANDY HOCHKANT ========== */
+  @media (max-width: 480px) and (orientation: portrait) {
+    .profile-wrapper { padding-top: 250px; }
+    .skinview-float { transform: translateX(-50%) scale(0.46); }
+
+    .avatar-container {
+      width: 122px;
+      height: 122px;
+      margin-bottom: -54px;
     }
+    .discord-status-dot {
+      width: 24px;
+      height: 24px;
+      bottom: 4px;
+      right: 4px;
+      border-width: 3px;
+    }
+
+    .liquid-glass-frame {
+      padding: 76px 18px 26px;
+      border-radius: 30px;
+    }
+    h1 { font-size: 23px; }
+    p { font-size: 13.5px; }
+
+    .glass-link-button {
+      font-size: 13px;
+      padding: 9px 14px 9px 9px;
+    }
+    .btn-icon { width: 28px; height: 28px; }
+    .btn-icon svg { width: 14px; height: 14px; }
   }
 </style>
 </head>
@@ -645,10 +605,10 @@
 
   <div class="profile-wrapper">
 
-    <!-- Dein iframe – oben rechts auf der Box schwebend -->
+    <!-- Minecraft Skin – statisch, responsiv skaliert -->
     <iframe
       class="skinview-float"
-      src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=vibedance&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
+      src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
       width="420"
       height="560"
       title="Minecraft ViewFrame"
@@ -659,28 +619,11 @@
       style="border:0;background-color:transparent!important;color-scheme:light"
     ></iframe>
 
-    <!-- Thought-Bubble -->
-    <div class="status-bubble-wrapper" id="statusBubbleWrapper">
-      <div class="thought-bubble">
-        <div class="bubble-body">
-          <div class="status-bubble-row">
-            <img class="status-bubble-emoji-img" id="bubbleEmojiImg" src="" alt="">
-            <span class="status-bubble-emoji-text" id="bubbleEmojiText"></span>
-            <span class="status-bubble-main" id="bubbleMain"></span>
-          </div>
-          <div class="status-bubble-sub" id="bubbleSub"></div>
-        </div>
-        <div class="tail t1" id="tail1"></div>
-        <div class="tail t2" id="tail2"></div>
-        <div class="tail t3" id="tail3"></div>
-      </div>
-    </div>
-
     <div class="avatar-container">
       <div class="profile-glass-badge">
-        <img 
+        <img
           id="profileImg"
-          src="logo.png" 
+          src="logo.png"
           referrerpolicy="no-referrer"
           alt="Profil Logo"
         >
@@ -691,11 +634,6 @@
     <div class="fx-layer">
       <main class="liquid-glass-frame" id="glassFrame">
         <h1>J4NN1K</h1>
-
-        <div class="status-pill">
-          <span class="status-pill-dot"></span>
-          <span id="statusText">Offline</span>
-        </div>
 
         <p></p>
 
@@ -754,58 +692,6 @@
       frame.style.setProperty('--mouse-y', `${y}%`);
     });
 
-    const statusBubbleWrapper = document.getElementById('statusBubbleWrapper');
-    const tail1 = document.getElementById('tail1');
-    const tail2 = document.getElementById('tail2');
-    const tail3 = document.getElementById('tail3');
-    
-    const REPEL_RADIUS = 160;
-    const MAX_REPEL = 35;
-
-    document.addEventListener('mousemove', (e) => {
-      if (!statusBubbleWrapper.classList.contains('active')) return;
-      
-      const rect = statusBubbleWrapper.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const dx = centerX - e.clientX;
-      const dy = centerY - e.clientY;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < REPEL_RADIUS && dist > 0.1) {
-        const strength = Math.pow(1 - dist / REPEL_RADIUS, 1.5);
-        const nx = dx / dist;
-        const ny = dy / dist;
-        
-        const moveX = nx * strength * MAX_REPEL;
-        const moveY = ny * strength * MAX_REPEL;
-        const rot = (moveX * 0.35).toFixed(2);
-
-        statusBubbleWrapper.style.setProperty('--repel-x', `${moveX.toFixed(1)}px`);
-        statusBubbleWrapper.style.setProperty('--repel-y', `${moveY.toFixed(1)}px`);
-        statusBubbleWrapper.style.setProperty('--repel-rot', `${rot}deg`);
-
-        if (tail1) tail1.style.transform = `translate(${(moveX * 1.3).toFixed(1)}px, ${(moveY * 1.3).toFixed(1)}px)`;
-        if (tail2) tail2.style.transform = `translate(${(moveX * 1.7).toFixed(1)}px, ${(moveY * 1.7).toFixed(1)}px)`;
-        if (tail3) tail3.style.transform = `translate(${(moveX * 2.1).toFixed(1)}px, ${(moveY * 2.1).toFixed(1)}px)`;
-      } else {
-        resetBubblePosition();
-      }
-    });
-
-    document.addEventListener('mouseleave', resetBubblePosition);
-
-    function resetBubblePosition() {
-      statusBubbleWrapper.style.setProperty('--repel-x', '0px');
-      statusBubbleWrapper.style.setProperty('--repel-y', '0px');
-      statusBubbleWrapper.style.setProperty('--repel-rot', '0deg');
-      
-      if (tail1) tail1.style.transform = `translate(0px, 0px)`;
-      if (tail2) tail2.style.transform = `translate(0px, 0px)`;
-      if (tail3) tail3.style.transform = `translate(0px, 0px)`;
-    }
-
     const profileImg = document.getElementById('profileImg');
     profileImg.onerror = function() {
       primaryImgFailed = true;
@@ -856,49 +742,10 @@
       const statusKey = data.discord_status || "offline";
       const statusInfo = STATUS_MAP[statusKey] || STATUS_MAP.offline;
       document.documentElement.style.setProperty("--status-color", statusInfo.color);
-      document.getElementById("statusText").textContent = statusInfo.label;
       document.getElementById("avatarStatusDot").title = statusInfo.label;
 
       const activities = data.activities || [];
-      const customStatus = activities.find(a => a.type === 4);
       const rpcActivity = activities.find(a => a.type !== 4);
-
-      const emojiImg = document.getElementById("bubbleEmojiImg");
-      const emojiText = document.getElementById("bubbleEmojiText");
-      const bubbleMain = document.getElementById("bubbleMain");
-      const bubbleSub = document.getElementById("bubbleSub");
-
-      emojiImg.style.display = "none";
-      emojiText.style.display = "none";
-      bubbleMain.textContent = "";
-      bubbleSub.textContent = "";
-      bubbleSub.style.display = "none";
-
-      if (customStatus && ((customStatus.state && customStatus.state.trim()) || customStatus.emoji)) {
-        if (customStatus.emoji) {
-          if (customStatus.emoji.id) {
-            const ext = customStatus.emoji.animated ? "gif" : "png";
-            emojiImg.src = `https://cdn.discordapp.com/emojis/${customStatus.emoji.id}.${ext}`;
-            emojiImg.style.display = "block";
-          } else if (customStatus.emoji.name) {
-            emojiText.textContent = customStatus.emoji.name;
-            emojiText.style.display = "inline";
-          }
-        }
-        bubbleMain.textContent = customStatus.state || "";
-        statusBubbleWrapper.classList.add("active");
-      } else if (rpcActivity) {
-        emojiText.textContent = "⚡";
-        emojiText.style.display = "inline";
-        bubbleMain.textContent = rpcActivity.name || "Aktiv";
-        if (rpcActivity.details || rpcActivity.state) {
-          bubbleSub.textContent = rpcActivity.details || rpcActivity.state;
-          bubbleSub.style.display = "block";
-        }
-        statusBubbleWrapper.classList.add("active");
-      } else {
-        statusBubbleWrapper.classList.remove("active");
-      }
 
       const rpcCard = document.getElementById("rpcCard");
       if (!rpcActivity) {
