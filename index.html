@@ -98,7 +98,6 @@
     transition: opacity 0.6s ease-in-out;
   }
 
-  /* Sichtbarkeitsklassen für den Cross-Fade */
   .skinview-iframe.visible { opacity: 1; }
   .skinview-iframe.hidden { opacity: 0; }
 
@@ -175,7 +174,7 @@
     width: 148px;
     height: 148px;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    cursor: pointer; /* Zeigt an, dass man klicken kann */
+    cursor: pointer; 
   }
 
   .profile-wrapper:hover .avatar-container {
@@ -232,6 +231,7 @@
     border: 3.5px solid #131620;
     box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 0 12px var(--status-color);
     transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
   }
 
   h1 {
@@ -240,7 +240,11 @@
     letter-spacing: -0.02em;
     margin-bottom: 14px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s ease;
   }
+  h1:active { transform: scale(0.95); }
 
   p {
     font-size: 15px;
@@ -748,7 +752,7 @@
       <iframe
         id="skinIdle"
         class="skinview-iframe visible"
-        src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
+        src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&embed=1&bg=transparent&rotation=-30.25217158290741&tilt=10.13003412401277&lock=1&transparent=1"
         width="420"
         height="560"
         title="Minecraft Idle"
@@ -775,7 +779,7 @@
     </div>
 
     <!-- Avatar mit Klick-Easteregg -->
-    <div class="avatar-container" id="avatarContainer" title="Klick mich für einen Emote!">
+    <div class="avatar-container" id="avatarContainer" title="Klick mich für einen Tanz!">
       <div class="profile-glass-badge">
         <img id="profileImg" src="logo.png" referrerpolicy="no-referrer" alt="Profil Logo">
       </div>
@@ -784,7 +788,7 @@
 
     <div class="fx-layer">
       <main class="liquid-glass-frame" id="glassFrame">
-        <h1>J4NN1K</h1>
+        <h1 id="titleText" title="Klick mich für ein Emote!">J4NN1K</h1>
         <p></p>
 
         <div class="rpc-card" id="rpcCard">
@@ -848,6 +852,23 @@
     const skinEmote = document.getElementById("skinEmote");
     let isMusicPlayingState = null;
     let emoteTimeout = null;
+    let autoEmoteInterval = null;
+
+    // Liste aller Emotes (sauber formatiert für die API)
+    const ALL_EMOTES = [
+      "ballettspin", "floss", "dab", "griddy", "takethel", "cuddle", "zombie", 
+      "headless", "waving", "party", "vibedance", "cheer", "clap", "dead", 
+      "diesofcringe", "dinnerbone", "animerun", "ascending", "bunnyhop", 
+      "chair", "fish", "kommher", "meditation", "memefly", "mini", "o7", 
+      "overthere", "rainbow", "resurrection", "schneidersitz", "sit", 
+      "sitonhead", "sleepy", "slime", "tpose", "vstep", "worship", 
+      "beachbuggy", "broomfly", "chocolate", "coconutdrinking", "cozytime",
+      "amethyst", "aurafarming", "firework", "flower", "gamescomflag25",
+      "gamingchair", "guitar", "halloweenbike", "handschlag", "hug", 
+      "irongolem", "kebab", "manta", "marguhl67", "noted", "overgrowth",
+      "paket", "present", "pumpkinjump", "redcard", "sakurabank", "sargjump",
+      "schlitten", "stinkysock", "villager", "welcome", "winner", "yellowcard", "zeltofphoenix"
+    ];
 
     const frame = document.getElementById('glassFrame');
     frame.addEventListener('mousemove', (e) => {
@@ -874,47 +895,87 @@
     };
 
     // ===================== SKIN EMOTE LOGIK =====================
-    function setEmote(emoteName) {
-      // Wenn kein Emote (null), dann zurück zur Idle Pose
-      if (!emoteName) {
-        skinIdle.classList.remove("hidden");
-        skinIdle.classList.add("visible");
-        skinEmote.classList.remove("visible");
-        skinEmote.classList.add("hidden");
-        return;
-      }
+    function triggerEmote(emoteName, duration = 4000) {
+      if (isMusicPlayingState) return; // Musik überschreibt Easter Eggs
 
-      // Baue die Emote-URL
-      const emoteUrl = `https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=${encodeURIComponent(emoteName)}&embed=1&bg=transparent&rotation=-33.2782305777971&tilt=-1.3750987083139738`;
+      // API-kompatiblen Namen erstellen (klein, keine Leerzeichen)
+      const safeEmote = emoteName.toLowerCase().replace(/\s+/g, '');
       
-      // Setze src auf das versteckte Iframe
+      // Exakt die gleichen Kamerawinkel wie beim Idle-Skin nutzen, um Springen zu verhindern
+      const emoteUrl = `https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=${safeEmote}&embed=1&bg=transparent&rotation=-30.25217158290741&tilt=10.13003412401277&lock=1&transparent=1`;
+      
       skinEmote.src = emoteUrl;
       
-      // Wenn das Iframe geladen ist, fahre den Cross-Fade hoch
       skinEmote.onload = () => {
         skinEmote.classList.remove("hidden");
         skinEmote.classList.add("visible");
         skinIdle.classList.remove("visible");
         skinIdle.classList.add("hidden");
-        skinEmote.onload = null; // Event-Listener entfernen
+        skinEmote.onload = null;
       };
-    }
 
-    // Klick-Easteregg auf den Avatar
-    document.getElementById("avatarContainer").addEventListener("click", () => {
-      // Verhindert, dass das Easteregg den Musik-Status überschreibt
-      if (isMusicPlayingState) return; 
-      
-      const secretEmotes = ["Floss", "Dab", "Griddy", "Take The L", "Cuddle", "Zombie", "Headless", "Waving", "Party", "Vibedance"];
-      const randomEmote = secretEmotes[Math.floor(Math.random() * secretEmotes.length)];
-      
-      setEmote(randomEmote);
-      
-      // Nach 4 Sekunden wieder zurück zur Idle Pose
       if (emoteTimeout) clearTimeout(emoteTimeout);
       emoteTimeout = setTimeout(() => {
-        if (!isMusicPlayingState) setEmote(null);
-      }, 4000);
+        if (!isMusicPlayingState) resetEmote();
+      }, duration);
+    }
+
+    function resetEmote() {
+      skinIdle.classList.remove("hidden");
+      skinIdle.classList.add("visible");
+      skinEmote.classList.remove("visible");
+      skinEmote.classList.add("hidden");
+    }
+
+    function playRandomEmote(type = 'all') {
+      let list = ALL_EMOTES;
+      if (type === 'dance') {
+        list = ["floss", "dab", "griddy", "takethel", "ballettspin", "vibedance", "tpose"];
+      }
+      const random = list[Math.floor(Math.random() * list.length)];
+      triggerEmote(random);
+    }
+
+    // Easter Egg: Klick auf Avatar (Tanz)
+    document.getElementById("avatarContainer").addEventListener("click", (e) => {
+      if (e.target.classList.contains('discord-status-dot')) return; // Ignorieren, wenn Status geklickt wurde
+      playRandomEmote('dance');
+    });
+
+    // Easter Egg: Klick auf Namen (Zufälliges Emote)
+    document.getElementById("titleText").addEventListener("click", () => {
+      playRandomEmote('all');
+    });
+
+    // Easter Egg: Status Dot (Status-abhängiges Emote)
+    document.getElementById("avatarStatusDot").addEventListener("click", () => {
+      const currentStatus = document.getElementById("avatarStatusDot").title;
+      if (currentStatus === "Online") triggerEmote("waving");
+      else if (currentStatus === "Abwesend") triggerEmote("sleepy");
+      else if (currentStatus === "Bitte nicht stören") triggerEmote("zombie");
+      else triggerEmote("dead");
+    });
+
+    // Auto-Emote alle 2 Minuten (wenn keine Musik läuft)
+    setInterval(() => {
+      if (!isMusicPlayingState) {
+        playRandomEmote('all');
+      }
+    }, 120000);
+
+    // Konami Code Easter Egg
+    let konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          triggerEmote("ballettspin", 10000); // 10 Sekunden Ballett!
+          konamiIndex = 0;
+        }
+      } else {
+        konamiIndex = 0;
+      }
     });
 
     // ===================== LYRICS LOGIC =====================
@@ -1189,9 +1250,10 @@
       if (isMusicPlaying !== isMusicPlayingState) {
           isMusicPlayingState = isMusicPlaying;
           if (isMusicPlaying) {
-              setEmote("Ballettspin"); // Wenn Musik läuft, tanze Ballett!
+              // Wenn Musik läuft, Ballettspin (oder "dab" - du kannst es hier ändern)
+              triggerEmote("ballettspin", 9999999); // Bleibt an, bis Musik aus ist
           } else {
-              setEmote(null); // Musik aus, zurück zur Ruhepose
+              resetEmote(); // Musik aus, zurück zur Ruhepose
           }
       }
 
