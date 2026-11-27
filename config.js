@@ -36,9 +36,9 @@ const PROFILE_CONFIG = {
    
     musicVibes: ["ballettspin", "vibedance", "floss", "dab", "griddy", "takethel", "party"],
     
-       idleVibes: ["waving", "bunnyhop", "floss", "clap", "cheer", "sit"],
+       idleVibes: ["waving", "bunnyhop", "floss", "clap", "cheer", "sit", "launcheridle2"],
 
-    sleep: "sleepy",
+    sleep: "launcheridle2",
 
     
     status: {
