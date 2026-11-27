@@ -728,6 +728,7 @@
   </div>
 
   <div class="profile-wrapper">
+    <!-- Minecraft Skin -->
     <iframe
       class="skinview-float"
       src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
@@ -808,6 +809,7 @@
     const DISCORD_ID = "1164660336578797690";
     let discordAvatarUrl = "";
     let primaryImgFailed = false;
+    let isMusicPlayingState = null; // Merkt sich, ob Musik läuft
 
     const frame = document.getElementById('glassFrame');
     frame.addEventListener('mousemove', (e) => {
@@ -1060,7 +1062,7 @@
       }
     }
 
-    // ===================== DEIN ALTER (FUNKTIONIERENDER) RPC CODE =====================
+    // ===================== RPC & SKIN EMOTE LOGIK =====================
     function resolveAssetUrl(asset, appId) {
       if (!asset) return "";
       if (asset.startsWith("mp:external/")) {
@@ -1098,16 +1100,31 @@
       document.documentElement.style.setProperty("--status-color", statusInfo.color);
       document.getElementById("avatarStatusDot").title = statusInfo.label;
 
-      // --- LYRICS START ---
+      // --- MUSIK & EMOTE LOGIK START ---
       const musicInfo = getMusicInfo(data);
+      const isMusicPlaying = !!musicInfo; // true, wenn Musik läuft
+      const skinIframe = document.querySelector('.skinview-float');
+
+      // Nur das iframe src ändern, wenn sich der Status ändert (verhindert Flackern)
+      if (isMusicPlaying !== isMusicPlayingState) {
+          isMusicPlayingState = isMusicPlaying;
+          if (isMusicPlaying) {
+              // Emote-URL, wenn Musik läuft
+              skinIframe.src = "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=ballettspin&embed=1&bg=transparent&rotation=-33.2782305777971&tilt=-1.3750987083139738";
+          } else {
+              // Normale URL, wenn keine Musik läuft
+              skinIframe.src = "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1";
+          }
+      }
+
       if (musicInfo) {
         fetchLyrics(musicInfo);
       } else {
         hideLyrics();
       }
-      // --- LYRICS END ---
+      // --- MUSIK & EMOTE LOGIK END ---
 
-      // --- DEINE RPC LOGIK ---
+      // --- RPC BOX LOGIK ---
       const activities = data.activities || [];
       const rpcActivity = activities.find(a => a.type !== 4);
 
