@@ -12,6 +12,7 @@
   body {
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: #090a0f;
@@ -70,6 +71,7 @@
     margin-top: 65px;
   }
 
+  /* IFrame Fix (Kein Flackern mehr) */
   .skinview-float {
     position: absolute;
     top: -280px;
@@ -77,17 +79,18 @@
     width: 420px;
     height: 560px;
     z-index: 4;
-    pointer-events: auto;
+    pointer-events: none; 
     border: 0;
+    outline: none;
     background: transparent;
     transform-origin: top right;
-    transform: scale(1);
-    filter: drop-shadow(0 24px 40px rgba(0,0,0,0.5));
+    transform: translateZ(0);
+    will-change: transform;
   }
 
   .fx-layer {
     position: relative;
-    filter: contrast(1.15) brightness(1.02);
+    isolation: isolate;
   }
 
   .liquid-glass-frame {
@@ -110,6 +113,7 @@
       inset 0 0 20px rgba(255,255,255,0.1),
       0 0 40px rgba(255,255,255,0.05);
     transition: box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    transform: translateZ(0);
   }
 
   .profile-wrapper:hover .liquid-glass-frame {
@@ -412,12 +416,145 @@
     transform: translateX(3px);
   }
 
-  /* ===================== RESPONSIVE ===================== */
+  /* ===================== LYRICS ===================== */
+  @property --read-p {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: false;
+  }
 
-  /* TV / 4K */
+  .lyrics-wrapper {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    margin: 24px auto 0 auto;
+    padding: 0 4px;
+    z-index: 2;
+    animation: lyricsFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lyrics-wrapper.active { display: block; }
+
+  .lyrics-card {
+    position: relative;
+    padding: 22px 26px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow:
+      0 16px 40px rgba(0,0,0,0.35),
+      inset 0 1px 0 rgba(255,255,255,0.15);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .lyrics-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 50% 0%, rgba(120, 180, 255, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .lyrics-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 200, 100, 0.7);
+  }
+
+  .lyrics-header svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .lyrics-text {
+    position: relative;
+    font-size: 14.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0;
+  }
+
+  .lyrics-text.synced {
+    --line-h: 48px;
+    line-height: var(--line-h);
+    height: calc(var(--line-h) * 4);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
+  }
+
+  .lyrics-lines {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .lyrics-text:not(.synced) {
+    white-space: pre-line;
+    max-height: 280px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+    padding-right: 6px;
+  }
+  .lyrics-text:not(.synced)::-webkit-scrollbar { width: 4px; }
+  .lyrics-text:not(.synced)::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+  }
+
+  .lyric-line {
+    display: block;
+    height: var(--line-h, auto);
+    line-height: var(--line-h, 1.75);
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 500;
+    font-size: 14.5px;
+    transition: color 0.3s ease, font-size 0.3s ease;
+  }
+
+  .lyric-line.active {
+    --read-p: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(to right,
+      #ffffff 0%,
+      #ffffff calc(var(--read-p) * 100%),
+      rgba(255, 255, 255, 0.3) calc(var(--read-p) * 100%),
+      rgba(255, 255, 255, 0.3) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 
+      0 0 calc(16px * var(--read-p)) rgba(255, 255, 255, 0.8),
+      0 0 calc(32px * var(--read-p)) rgba(120, 180, 255, 0.5);
+  }
+
+  @keyframes lyricsFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===================== RESPONSIVE ===================== */
   @media (min-width: 2200px) {
-    .profile-wrapper { max-width: 900px; }
-    .skinview-float { top: -330px; right: -190px; transform: scale(1.3); }
+    .profile-wrapper, .lyrics-wrapper { max-width: 900px; }
+    .skinview-float { top: -330px; right: -190px; transform: scale(1.3) translateZ(0); }
     h1 { font-size: 36px; }
     p { font-size: 18px; }
     .avatar-container { width: 180px; height: 180px; top: -90px; }
@@ -430,30 +567,29 @@
     .rpc-artwork { width: 52px; height: 52px; }
     .rpc-title { font-size: 15px; }
     .rpc-subtitle { font-size: 13px; }
+    .lyrics-text { font-size: 17px; }
+    .lyrics-text.synced { --line-h: 58px; }
+    .lyric-line { font-size: 17px; }
+    .lyric-line.active { font-size: 24px; }
   }
 
-  /* Großer Desktop / TV Full HD */
   @media (min-width: 1600px) and (max-width: 2199px) {
-    .profile-wrapper { max-width: 800px; }
-    .skinview-float { top: -300px; right: -160px; transform: scale(1.1); }
+    .profile-wrapper, .lyrics-wrapper { max-width: 800px; }
+    .skinview-float { top: -300px; right: -160px; transform: scale(1.1) translateZ(0); }
   }
 
-  /* Tablet quer / kleiner Laptop */
   @media (max-width: 1100px) {
-    .skinview-float { top: -255px; right: -80px; transform: scale(0.85); }
+    .skinview-float { top: -255px; right: -80px; transform: scale(0.85) translateZ(0); }
   }
 
-  /* Tablet hoch */
   @media (max-width: 900px) {
-    .skinview-float { top: -235px; right: -30px; transform: scale(0.72); }
+    .skinview-float { top: -235px; right: -30px; transform: scale(0.72) translateZ(0); }
   }
 
-  /* ========== HANDY QUER (Landscape) ========== */
   @media (max-width: 740px) and (orientation: landscape) {
     body { padding: 60px 16px 40px; }
     .liquid-bg { display: none; }
     .profile-wrapper { max-width: 100%; margin-top: 60px; }
-    .fx-layer { filter: none; }
     .liquid-glass-frame {
       border-radius: 32px;
       background: #121520;
@@ -461,12 +597,17 @@
       -webkit-backdrop-filter: none;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
-    .skinview-float { top: -200px; right: -40px; transform: scale(0.6); }
+    .skinview-float { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
     .glass-link-button { flex: 1 1 100%; min-width: 0; }
     .links-container { gap: 8px; }
+    .lyrics-wrapper { max-width: 100%; margin-top: 18px; }
+    .lyrics-card { padding: 16px 18px; border-radius: 22px; }
+    .lyrics-text { font-size: 13px; }
+    .lyrics-text.synced { --line-h: 42px; }
+    .lyric-line { font-size: 13.5px; }
+    .lyric-line.active { font-size: 18px; }
   }
 
-  /* ========== HANDY HOCHKANT (Portrait) – EIGENES LAYOUT ========== */
   @media (max-width: 740px) and (orientation: portrait) {
     body {
       flex-direction: column;
@@ -480,29 +621,22 @@
       max-width: 100%;
       width: 100%;
       margin-top: 0;
-      padding-top: 300px; /* Platz für den skalierten Skin */
+      padding-top: 300px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .fx-layer {
-      filter: none;
-      width: 100%;
-    }
-
-    /* Skin: zentriert, skaliert, statisch */
     .skinview-float {
       position: absolute;
       top: 0;
       left: 50%;
       right: auto;
-      transform: translateX(-50%) scale(0.55);
+      transform: translateX(-50%) scale(0.55) translateZ(0);
       transform-origin: center top;
       z-index: 1;
     }
 
-    /* Avatar mittig in den Flow, ragt in die Karte */
     .avatar-container {
       position: relative;
       top: auto;
@@ -515,7 +649,6 @@
       transform: none;
     }
 
-    /* Karte: eigenes Mobile-Design */
     .liquid-glass-frame {
       padding: 88px 24px 32px;
       border-radius: 36px;
@@ -530,19 +663,13 @@
     .liquid-glass-frame::after {
       background: linear-gradient(145deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.15) 100%);
     }
-    .liquid-glass-frame::before {
-      opacity: 0.3;
-    }
+    .liquid-glass-frame::before { opacity: 0.3; }
 
     h1 { font-size: 26px; margin-bottom: 12px; }
     p { font-size: 14.5px; }
-
     .rpc-card { max-width: 100%; margin-bottom: 18px; }
 
-    .links-container {
-      flex-direction: column;
-      gap: 10px;
-    }
+    .links-container { flex-direction: column; gap: 10px; }
     .glass-link-button {
       flex: 1 1 100%;
       min-width: 0;
@@ -552,39 +679,36 @@
     }
     .btn-icon { width: 30px; height: 30px; }
     .btn-icon svg { width: 16px; height: 16px; }
+
+    .lyrics-wrapper { max-width: 100%; margin-top: 20px; padding: 0; }
+    .lyrics-card {
+      padding: 18px 20px;
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .lyrics-text { font-size: 13.5px; }
+    .lyrics-text.synced { --line-h: 42px; }
+    .lyric-line { font-size: 14px; }
+    .lyric-line.active { font-size: 19px; }
   }
 
-  /* ========== KLEINES HANDY HOCHKANT ========== */
   @media (max-width: 480px) and (orientation: portrait) {
     .profile-wrapper { padding-top: 250px; }
-    .skinview-float { transform: translateX(-50%) scale(0.46); }
+    .skinview-float { transform: translateX(-50%) scale(0.46) translateZ(0); }
 
-    .avatar-container {
-      width: 122px;
-      height: 122px;
-      margin-bottom: -54px;
-    }
-    .discord-status-dot {
-      width: 24px;
-      height: 24px;
-      bottom: 4px;
-      right: 4px;
-      border-width: 3px;
-    }
-
-    .liquid-glass-frame {
-      padding: 76px 18px 26px;
-      border-radius: 30px;
-    }
+    .avatar-container { width: 122px; height: 122px; margin-bottom: -54px; }
+    .discord-status-dot { width: 24px; height: 24px; bottom: 4px; right: 4px; border-width: 3px; }
+    .liquid-glass-frame { padding: 76px 18px 26px; border-radius: 30px; }
     h1 { font-size: 23px; }
     p { font-size: 13.5px; }
-
-    .glass-link-button {
-      font-size: 13px;
-      padding: 9px 14px 9px 9px;
-    }
+    .glass-link-button { font-size: 13px; padding: 9px 14px 9px 9px; }
     .btn-icon { width: 28px; height: 28px; }
     .btn-icon svg { width: 14px; height: 14px; }
+    .lyrics-text { font-size: 12.5px; }
+    .lyrics-text.synced { --line-h: 38px; }
+    .lyric-line { font-size: 13px; }
+    .lyric-line.active { font-size: 17px; }
   }
 </style>
 </head>
@@ -604,8 +728,6 @@
   </div>
 
   <div class="profile-wrapper">
-
-    <!-- Minecraft Skin – statisch, responsiv skaliert -->
     <iframe
       class="skinview-float"
       src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
@@ -621,12 +743,7 @@
 
     <div class="avatar-container">
       <div class="profile-glass-badge">
-        <img
-          id="profileImg"
-          src="logo.png"
-          referrerpolicy="no-referrer"
-          alt="Profil Logo"
-        >
+        <img id="profileImg" src="logo.png" referrerpolicy="no-referrer" alt="Profil Logo">
       </div>
       <div class="discord-status-dot" id="avatarStatusDot" title="Offline"></div>
     </div>
@@ -634,7 +751,6 @@
     <div class="fx-layer">
       <main class="liquid-glass-frame" id="glassFrame">
         <h1>J4NN1K</h1>
-
         <p></p>
 
         <div class="rpc-card" id="rpcCard">
@@ -678,6 +794,16 @@
     </div>
   </div>
 
+  <div class="lyrics-wrapper" id="lyricsWrapper">
+    <div class="lyrics-card">
+      <div class="lyrics-header">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        <span id="lyricsTitle">Lyrics</span>
+      </div>
+      <div class="lyrics-text" id="lyricsText"></div>
+    </div>
+  </div>
+
   <script>
     const DISCORD_ID = "1164660336578797690";
     let discordAvatarUrl = "";
@@ -707,6 +833,234 @@
       offline: { color: "#747f8d", label: "Offline" }
     };
 
+    // ===================== LYRICS LOGIC =====================
+    const lyricsWrapper = document.getElementById('lyricsWrapper');
+    const lyricsText = document.getElementById('lyricsText');
+    const lyricsTitle = document.getElementById('lyricsTitle');
+
+    let currentLyricsKey = "";
+    let syncedLines = [];
+    let activeLineIndex = -1;
+    let spotifyStartMs = null;
+    let lyricsRaf = null;
+
+    function getMusicInfo(data) {
+      const activities = data.activities || [];
+      if (data.listening_to_spotify && data.spotify) {
+        return {
+          source: "Spotify",
+          title: data.spotify.song,
+          artist: data.spotify.artist,
+          album: data.spotify.album || "",
+          duration: data.spotify.timestamps?.end && data.spotify.timestamps?.start
+            ? Math.round((data.spotify.timestamps.end - data.spotify.timestamps.start) / 1000)
+            : null,
+          timestamps: data.spotify.timestamps || null
+        };
+      }
+      const ytMusic = activities.find(a => a.name && a.name.toLowerCase().includes("youtube music"));
+      if (ytMusic) {
+        let title = ytMusic.details || "";
+        let artist = ytMusic.state || "";
+        if (!artist && title.includes(" – ")) {
+          const parts = title.split(" – ");
+          title = parts[0].trim();
+          artist = parts[1].trim();
+        }
+        if (title) {
+          return { source: "YouTube Music", title, artist, album: "", duration: null, timestamps: ytMusic.timestamps || null };
+        }
+      }
+      const genericMusic = activities.find(a => a.type === 2 && a.name && !a.name.toLowerCase().includes("youtube music"));
+      if (genericMusic) {
+        return {
+          source: genericMusic.name,
+          title: genericMusic.details || "",
+          artist: genericMusic.state || "",
+          album: "",
+          duration: null,
+          timestamps: genericMusic.timestamps || null
+        };
+      }
+      return null;
+    }
+
+    function parseLrcTime(timeStr) {
+      const match = timeStr.match(/(\d{1,2}):(\d{2})\.(\d{2,3})/);
+      if (!match) return null;
+      const minutes = parseInt(match[1], 10);
+      const seconds = parseInt(match[2], 10);
+      const fraction = match[3];
+      const ms = fraction.length === 3 ? parseInt(fraction, 10) : parseInt(fraction, 10) * 10;
+      return minutes * 60 + seconds + ms / 1000;
+    }
+
+    function parseSyncedLyrics(lrcText) {
+      if (!lrcText) return [];
+      const lines = lrcText.split("\n");
+      const result = [];
+      for (const line of lines) {
+        const timeMatches = [...line.matchAll(/\[(\d{1,2}:\d{2}\.\d{2,3})\]/g)];
+        if (timeMatches.length === 0) continue;
+        const lastMatch = timeMatches[timeMatches.length - 1];
+        const text = line.slice(lastMatch.index + lastMatch[0].length).trim();
+        if (!text) continue;
+        for (const m of timeMatches) {
+          const time = parseLrcTime(m[1]);
+          if (time !== null) result.push({ time, text });
+        }
+      }
+      result.sort((a, b) => a.time - b.time);
+      return result;
+    }
+
+    function startLyricsSync() {
+      if (lyricsRaf) cancelAnimationFrame(lyricsRaf);
+      const tick = () => {
+        updateLyricsPlayback();
+        lyricsRaf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function updateLyricsPlayback() {
+      if (!syncedLines.length || !spotifyStartMs) return;
+      const elapsed = (Date.now() - spotifyStartMs) / 1000;
+      let idx = -1;
+      for (let i = 0; i < syncedLines.length; i++) {
+        if (syncedLines[i].time <= elapsed) idx = i;
+        else break;
+      }
+      if (idx === -1) return;
+
+      const lines = document.querySelectorAll(".lyric-line");
+      
+      if (idx !== activeLineIndex) {
+        const prev = lines[activeLineIndex];
+        if (prev) {
+          prev.classList.remove("active");
+          prev.style.removeProperty("--read-p");
+        }
+        const cur = lines[idx];
+        if (cur) {
+          cur.classList.add("active");
+          cur.style.setProperty("--read-p", "0");
+        }
+        activeLineIndex = idx;
+
+        const inner = document.getElementById("lyricsLines");
+        if (inner && lines.length > 0) {
+          const lineH = lines[0].offsetHeight || 48;
+          const offset = Math.max(0, idx - 1) * lineH;
+          inner.style.transform = `translateY(-${offset}px)`;
+        }
+      }
+
+      const cur = lines[idx];
+      if (cur) {
+        const cl = syncedLines[idx];
+        const next = syncedLines[idx + 1];
+        const end = next ? next.time : cl.time + 4;
+        const dur = Math.max(0.4, end - cl.time);
+        const p = Math.min(1, Math.max(0, (elapsed - cl.time) / dur));
+        cur.style.setProperty("--read-p", p.toFixed(3));
+      }
+    }
+
+    function hideLyrics() {
+      lyricsWrapper.classList.remove('active');
+      if (lyricsRaf) { cancelAnimationFrame(lyricsRaf); lyricsRaf = null; }
+      currentLyricsKey = "";
+      activeLineIndex = -1;
+      syncedLines = [];
+      spotifyStartMs = null;
+      lyricsText.classList.remove("synced");
+      lyricsText.innerHTML = "";
+    }
+
+    async function fetchLyrics(musicInfo) {
+      if (!musicInfo || !musicInfo.title) {
+        hideLyrics();
+        return;
+      }
+      const key = `${musicInfo.title}|${musicInfo.artist}|${musicInfo.duration || ""}`;
+      if (key === currentLyricsKey) return;
+      currentLyricsKey = key;
+
+      lyricsTitle.textContent = "Lyrics werden geladen…";
+      lyricsText.innerHTML = "";
+      lyricsText.classList.remove("synced");
+      lyricsWrapper.classList.add("active");
+
+      if (lyricsRaf) {
+        cancelAnimationFrame(lyricsRaf);
+        lyricsRaf = null;
+      }
+
+      const params = new URLSearchParams({
+        track_name: musicInfo.title,
+        artist_name: musicInfo.artist || ""
+      });
+      if (musicInfo.album) params.set("album_name", musicInfo.album);
+      if (musicInfo.duration) params.set("duration", musicInfo.duration);
+
+      try {
+        const res = await fetch(`https://lrclib.net/api/get?${params.toString()}`, {
+          headers: { "Lrclib-Client": "J4NN1K-Profile/1.0 (https://github.com/J4NN1KK)" }
+        });
+        if (!res.ok) { hideLyrics(); return; }
+
+        const data = await res.json();
+        if (data.instrumental) {
+          lyricsTitle.textContent = "Instrumental";
+          lyricsText.textContent = "🎵 Instrumental – keine Lyrics vorhanden";
+          return;
+        }
+
+        const synced = data.syncedLyrics || "";
+        const plain = data.plainLyrics || "";
+        lyricsTitle.textContent = `${data.trackName} – ${data.artistName}`;
+
+        if (synced.trim()) {
+          syncedLines = parseSyncedLyrics(synced);
+          spotifyStartMs = musicInfo.timestamps?.start || null;
+
+          if (syncedLines.length === 0) {
+            lyricsText.textContent = plain || "";
+            return;
+          }
+
+          lyricsText.innerHTML = "";
+          lyricsText.classList.add("synced");
+
+          const inner = document.createElement("div");
+          inner.className = "lyrics-lines";
+          inner.id = "lyricsLines";
+
+          syncedLines.forEach((line, idx) => {
+            const span = document.createElement("span");
+            span.className = "lyric-line";
+            span.dataset.index = idx;
+            span.textContent = line.text;
+            inner.appendChild(span);
+          });
+          lyricsText.appendChild(inner);
+          activeLineIndex = -1;
+          startLyricsSync();
+        } else if (plain.trim()) {
+          lyricsText.textContent = plain;
+          syncedLines = [];
+          spotifyStartMs = null;
+        } else {
+          hideLyrics();
+        }
+      } catch (e) {
+        console.error(e);
+        hideLyrics();
+      }
+    }
+
+    // ===================== DEIN ALTER (FUNKTIONIERENDER) RPC CODE =====================
     function resolveAssetUrl(asset, appId) {
       if (!asset) return "";
       if (asset.startsWith("mp:external/")) {
@@ -744,6 +1098,16 @@
       document.documentElement.style.setProperty("--status-color", statusInfo.color);
       document.getElementById("avatarStatusDot").title = statusInfo.label;
 
+      // --- LYRICS START ---
+      const musicInfo = getMusicInfo(data);
+      if (musicInfo) {
+        fetchLyrics(musicInfo);
+      } else {
+        hideLyrics();
+      }
+      // --- LYRICS END ---
+
+      // --- DEINE RPC LOGIK ---
       const activities = data.activities || [];
       const rpcActivity = activities.find(a => a.type !== 4);
 
