@@ -71,22 +71,36 @@
     margin-top: 65px;
   }
 
-  /* IFrame Fix (Kein Flackern mehr) */
-  .skinview-float {
+  /* Container für die beiden Skin-Iframes */
+  .skinview-container {
     position: absolute;
     top: -280px;
     right: -140px;
     width: 420px;
     height: 560px;
     z-index: 4;
-    pointer-events: none; 
-    border: 0;
-    outline: none;
-    background: transparent;
+    pointer-events: none;
     transform-origin: top right;
     transform: translateZ(0);
     will-change: transform;
   }
+
+  /* Basis für beide Iframes */
+  .skinview-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  /* Sichtbarkeitsklassen für den Cross-Fade */
+  .skinview-iframe.visible { opacity: 1; }
+  .skinview-iframe.hidden { opacity: 0; }
 
   .fx-layer {
     position: relative;
@@ -161,6 +175,7 @@
     width: 148px;
     height: 148px;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer; /* Zeigt an, dass man klicken kann */
   }
 
   .profile-wrapper:hover .avatar-container {
@@ -554,7 +569,7 @@
   /* ===================== RESPONSIVE ===================== */
   @media (min-width: 2200px) {
     .profile-wrapper, .lyrics-wrapper { max-width: 900px; }
-    .skinview-float { top: -330px; right: -190px; transform: scale(1.3) translateZ(0); }
+    .skinview-container { top: -330px; right: -190px; transform: scale(1.3) translateZ(0); }
     h1 { font-size: 36px; }
     p { font-size: 18px; }
     .avatar-container { width: 180px; height: 180px; top: -90px; }
@@ -575,15 +590,15 @@
 
   @media (min-width: 1600px) and (max-width: 2199px) {
     .profile-wrapper, .lyrics-wrapper { max-width: 800px; }
-    .skinview-float { top: -300px; right: -160px; transform: scale(1.1) translateZ(0); }
+    .skinview-container { top: -300px; right: -160px; transform: scale(1.1) translateZ(0); }
   }
 
   @media (max-width: 1100px) {
-    .skinview-float { top: -255px; right: -80px; transform: scale(0.85) translateZ(0); }
+    .skinview-container { top: -255px; right: -80px; transform: scale(0.85) translateZ(0); }
   }
 
   @media (max-width: 900px) {
-    .skinview-float { top: -235px; right: -30px; transform: scale(0.72) translateZ(0); }
+    .skinview-container { top: -235px; right: -30px; transform: scale(0.72) translateZ(0); }
   }
 
   @media (max-width: 740px) and (orientation: landscape) {
@@ -597,7 +612,7 @@
       -webkit-backdrop-filter: none;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
-    .skinview-float { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
+    .skinview-container { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
     .glass-link-button { flex: 1 1 100%; min-width: 0; }
     .links-container { gap: 8px; }
     .lyrics-wrapper { max-width: 100%; margin-top: 18px; }
@@ -627,7 +642,7 @@
       align-items: center;
     }
 
-    .skinview-float {
+    .skinview-container {
       position: absolute;
       top: 0;
       left: 50%;
@@ -695,7 +710,7 @@
 
   @media (max-width: 480px) and (orientation: portrait) {
     .profile-wrapper { padding-top: 250px; }
-    .skinview-float { transform: translateX(-50%) scale(0.46) translateZ(0); }
+    .skinview-container { transform: translateX(-50%) scale(0.46) translateZ(0); }
 
     .avatar-container { width: 122px; height: 122px; margin-bottom: -54px; }
     .discord-status-dot { width: 24px; height: 24px; bottom: 4px; right: 4px; border-width: 3px; }
@@ -728,21 +743,39 @@
   </div>
 
   <div class="profile-wrapper">
-    <!-- Minecraft Skin -->
-    <iframe
-      class="skinview-float"
-      src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
-      width="420"
-      height="560"
-      title="Minecraft ViewFrame"
-      loading="lazy"
-      allow="autoplay"
-      allowtransparency="true"
-      frameborder="0"
-      style="border:0;background-color:transparent!important;color-scheme:light"
-    ></iframe>
+    <!-- Zwei Iframes für smoothen Cross-Fade (kein Neuladen / Flackern) -->
+    <div class="skinview-container">
+      <iframe
+        id="skinIdle"
+        class="skinview-iframe visible"
+        src="https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1"
+        width="420"
+        height="560"
+        title="Minecraft Idle"
+        loading="lazy"
+        allow="autoplay"
+        allowtransparency="true"
+        frameborder="0"
+        style="border:0;background-color:transparent!important;color-scheme:light"
+      ></iframe>
+      
+      <iframe
+        id="skinEmote"
+        class="skinview-iframe hidden"
+        src=""
+        width="420"
+        height="560"
+        title="Minecraft Emote"
+        loading="lazy"
+        allow="autoplay"
+        allowtransparency="true"
+        frameborder="0"
+        style="border:0;background-color:transparent!important;color-scheme:light"
+      ></iframe>
+    </div>
 
-    <div class="avatar-container">
+    <!-- Avatar mit Klick-Easteregg -->
+    <div class="avatar-container" id="avatarContainer" title="Klick mich für einen Emote!">
       <div class="profile-glass-badge">
         <img id="profileImg" src="logo.png" referrerpolicy="no-referrer" alt="Profil Logo">
       </div>
@@ -809,7 +842,12 @@
     const DISCORD_ID = "1164660336578797690";
     let discordAvatarUrl = "";
     let primaryImgFailed = false;
-    let isMusicPlayingState = null; // Merkt sich, ob Musik läuft
+    
+    // Skin Viewer Logik
+    const skinIdle = document.getElementById("skinIdle");
+    const skinEmote = document.getElementById("skinEmote");
+    let isMusicPlayingState = null;
+    let emoteTimeout = null;
 
     const frame = document.getElementById('glassFrame');
     frame.addEventListener('mousemove', (e) => {
@@ -834,6 +872,50 @@
       dnd:     { color: "#ed4245", label: "Bitte nicht stören" },
       offline: { color: "#747f8d", label: "Offline" }
     };
+
+    // ===================== SKIN EMOTE LOGIK =====================
+    function setEmote(emoteName) {
+      // Wenn kein Emote (null), dann zurück zur Idle Pose
+      if (!emoteName) {
+        skinIdle.classList.remove("hidden");
+        skinIdle.classList.add("visible");
+        skinEmote.classList.remove("visible");
+        skinEmote.classList.add("hidden");
+        return;
+      }
+
+      // Baue die Emote-URL
+      const emoteUrl = `https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=${encodeURIComponent(emoteName)}&embed=1&bg=transparent&rotation=-33.2782305777971&tilt=-1.3750987083139738`;
+      
+      // Setze src auf das versteckte Iframe
+      skinEmote.src = emoteUrl;
+      
+      // Wenn das Iframe geladen ist, fahre den Cross-Fade hoch
+      skinEmote.onload = () => {
+        skinEmote.classList.remove("hidden");
+        skinEmote.classList.add("visible");
+        skinIdle.classList.remove("visible");
+        skinIdle.classList.add("hidden");
+        skinEmote.onload = null; // Event-Listener entfernen
+      };
+    }
+
+    // Klick-Easteregg auf den Avatar
+    document.getElementById("avatarContainer").addEventListener("click", () => {
+      // Verhindert, dass das Easteregg den Musik-Status überschreibt
+      if (isMusicPlayingState) return; 
+      
+      const secretEmotes = ["Floss", "Dab", "Griddy", "Take The L", "Cuddle", "Zombie", "Headless", "Waving", "Party", "Vibedance"];
+      const randomEmote = secretEmotes[Math.floor(Math.random() * secretEmotes.length)];
+      
+      setEmote(randomEmote);
+      
+      // Nach 4 Sekunden wieder zurück zur Idle Pose
+      if (emoteTimeout) clearTimeout(emoteTimeout);
+      emoteTimeout = setTimeout(() => {
+        if (!isMusicPlayingState) setEmote(null);
+      }, 4000);
+    });
 
     // ===================== LYRICS LOGIC =====================
     const lyricsWrapper = document.getElementById('lyricsWrapper');
@@ -1062,7 +1144,7 @@
       }
     }
 
-    // ===================== RPC & SKIN EMOTE LOGIK =====================
+    // ===================== RPC LOGIK =====================
     function resolveAssetUrl(asset, appId) {
       if (!asset) return "";
       if (asset.startsWith("mp:external/")) {
@@ -1102,18 +1184,14 @@
 
       // --- MUSIK & EMOTE LOGIK START ---
       const musicInfo = getMusicInfo(data);
-      const isMusicPlaying = !!musicInfo; // true, wenn Musik läuft
-      const skinIframe = document.querySelector('.skinview-float');
-
-      // Nur das iframe src ändern, wenn sich der Status ändert (verhindert Flackern)
+      const isMusicPlaying = !!musicInfo; 
+      
       if (isMusicPlaying !== isMusicPlayingState) {
           isMusicPlayingState = isMusicPlaying;
           if (isMusicPlaying) {
-              // Emote-URL, wenn Musik läuft
-              skinIframe.src = "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&emote=ballettspin&embed=1&bg=transparent&rotation=-33.2782305777971&tilt=-1.3750987083139738";
+              setEmote("Ballettspin"); // Wenn Musik läuft, tanze Ballett!
           } else {
-              // Normale URL, wenn keine Musik läuft
-              skinIframe.src = "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k&rotation=-30.25217158290741&lock=1&tilt=10.13003412401277&transparent=1&embed=1";
+              setEmote(null); // Musik aus, zurück zur Ruhepose
           }
       }
 
