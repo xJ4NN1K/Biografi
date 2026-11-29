@@ -30,7 +30,13 @@ const PROFILE_CONFIG = {
       icon: "github"
     },
       {
-      name: "streamelements",
+      name: "NoRisk Skin View",
+      subName: "",
+      url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
+      icon: "NRCSkinView"
+    },
+      {
+      name: "Streamelements",
       subName: "Donate",
       url: "https://streamelements.com/j4nn1kk/tip",
       icon: "streamelements"
