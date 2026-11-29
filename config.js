@@ -28,6 +28,12 @@ const PROFILE_CONFIG = {
       subName: "xJ4NN1K",
       url: "https://github.com/xJ4NN1K",
       icon: "github"
+    },
+      {
+      name: "streamelements",
+      subName: "Donate",
+      url: "https://streamelements.com/j4nn1kk/tip",
+      icon: "streamelements"
     }
   ],
 
