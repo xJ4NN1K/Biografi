@@ -77,5 +77,21 @@ const PROFILE_CONFIG = {
   nightTime: {
     start: 23,
     end: 6
+  },
+
+  // ==========================================
+  // NEU: Skin-Viewer Einstellungen (optional)
+  // Alle Felder haben sinnvolle Defaults im script.js
+  // ==========================================
+  skinViewer: {
+    player:     "_j4nn1k",              // Minecraft Name
+    rotation:   -30.25217158290741,     // Startwinkel
+    tilt:       10.13003412401277,      // Vertikale Neigung
+    headfollow: true,                   // Kopf folgt dem Mauszeiger
+    layer3d:    true,                   // Zweitlayer stärker extrudieren
+    nametag:    false,                  // Nametag anzeigen?
+    nameicon:   false,                  // NoRisk-Icon anzeigen?
+    speed:      1,                      // Animationsgeschwindigkeit 0.25–2
+    mode:       null                    // "2d" | "3d" | null (Standard)
   }
 };
