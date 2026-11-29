@@ -1,3 +1,4 @@
+
 // ==========================================
 // HIER KANNST DU ALLES EINSTELLEN
 // ==========================================
@@ -8,7 +9,7 @@ const PROFILE_CONFIG = {
 
   description: "Hey, Willkommen auf meine Biografie-page :)",
 
-  customAvatarUrl: "https://media.discordapp.net/attachments/1383143950671544511/1575903636452548799/logo.png?ex=6b0afa21&is=6b09a8a1&hm=d50006bb5d1b955b9cb30d01d9b4e097b89d6507b8cdd12bd964b356ad4f3088&format=webp&quality=lossless&width=768&height=768", 
+  customAvatarUrl: "https://media.discordapp.net/attachments/1383143950671544511/1575903636452548799/logo.png?ex=6b0afa21&is=6b09a8a1&hm=d50006bb5d1b955b9cb30d01d9b4e097b89d6507b8cdd12bd964b356ad4f3088&format=webp&quality=lossless&width=768&height=768",
 
   links: [
     {
@@ -29,13 +30,13 @@ const PROFILE_CONFIG = {
       url: "https://github.com/xJ4NN1K",
       icon: "github"
     },
-      {
+    {
       name: "NoRisk Skin View",
       subName: "",
       url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
-      icon: "NRCSkinView"
+      icon: "/icons/NRCSkinView.png"
     },
-      {
+    {
       name: "Streamelements",
       subName: "Donate",
       url: "https://streamelements.com/j4nn1kk/tip",
@@ -43,16 +44,29 @@ const PROFILE_CONFIG = {
     }
   ],
 
-  
   emotes: {
-   
-    musicVibes: ["ballettspin", "vibedance", "floss", "dab", "griddy", "takethel", "party"],
-    
-       idleVibes: ["waving", "bunnyhop", "floss", "clap", "cheer", "sit", "launcheridle2"],
+    musicVibes: [
+      "ballettspin",
+      "vibedance",
+      "floss",
+      "dab",
+      "griddy",
+      "takethel",
+      "party"
+    ],
+
+    idleVibes: [
+      "waving",
+      "bunnyhop",
+      "floss",
+      "clap",
+      "cheer",
+      "sit",
+      "launcheridle2"
+    ],
 
     sleep: "launcheridle2",
 
-    
     status: {
       online: "waving",
       idle: "sleepy",
@@ -61,7 +75,6 @@ const PROFILE_CONFIG = {
     }
   },
 
-  
   nightTime: {
     start: 23,
     end: 6
