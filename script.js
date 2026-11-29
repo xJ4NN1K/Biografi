@@ -184,7 +184,6 @@ const skinCfg = Object.assign({
   nametag:    false,
   nameicon:   false,
   speed:      1,
-  smooth:      0,
   mode:       null
 }, (typeof PROFILE_CONFIG !== "undefined" && PROFILE_CONFIG.skinViewer) || {});
 
@@ -194,7 +193,6 @@ function buildSkinUrl(emote) {
     embed:       "1",
     bg:          "transparent",
     transparent: "1",
-    smooth:      "0",
     rotation:    skinCfg.rotation,
     tilt:        skinCfg.tilt,
     lock:        "1",
