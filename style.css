@@ -47,7 +47,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.85;
+  opacity: 0.45; /* ANGEPASST: war 0.85 → jetzt deutlich dezenter */
   animation: float 14s infinite ease-in-out alternate;
 }
 .orb-1 { width: 450px; height: 450px; background: linear-gradient(135deg, #007aff, #5856d6); top: 15%; left: 25%; }
@@ -121,17 +121,17 @@ body {
   border-radius: 46px;
   corner-shape: squircle;
   overflow: hidden;
-  background: linear-gradient(145deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.10) 70%, rgba(255,255,255,0.02) 100%);
-  backdrop-filter: blur(60px) saturate(220%) contrast(110%);
-  -webkit-backdrop-filter: blur(60px) saturate(220%) contrast(110%);
-  box-shadow: 0 35px 70px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -2px 6px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.1), 0 0 40px rgba(255,255,255,0.05);
+  background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08) 70%, rgba(255,255,255,0.02) 100%); /* ANGEPASST: noch transparenter */
+  backdrop-filter: blur(40px) saturate(150%) contrast(105%); /* ANGEPASST: klarer, weniger Sättigung */
+  -webkit-backdrop-filter: blur(40px) saturate(150%) contrast(105%);
+  box-shadow: 0 35px 70px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -2px 6px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.06), 0 0 40px rgba(255,255,255,0.04); /* ANGEPASST: innerer Glow dezenter */
   transition: box-shadow 0.4s ease;
   transform: translateZ(0);
   will-change: backdrop-filter, transform;
 }
 
 .profile-wrapper:hover .liquid-glass-frame {
-  box-shadow: 0 45px 90px rgba(0,0,0,0.6), 0 20px 40px rgba(0,0,0,0.35), inset 0 2px 6px rgba(255,255,255,0.6), inset 0 -2px 8px rgba(0,0,0,0.45), inset 0 0 30px rgba(255,255,255,0.15), 0 0 50px rgba(255,255,255,0.08);
+  box-shadow: 0 45px 90px rgba(0,0,0,0.6), 0 20px 40px rgba(0,0,0,0.35), inset 0 2px 6px rgba(255,255,255,0.6), inset 0 -2px 8px rgba(0,0,0,0.45), inset 0 0 30px rgba(255,255,255,0.12), 0 0 50px rgba(255,255,255,0.08);
 }
 
 .liquid-glass-frame::after {
@@ -341,7 +341,7 @@ p {
   width: 100%;
 }
 
-/* --- BUTTON GRUNDSTIL (Dicker & Höher) --- */
+/* --- BUTTON GRUNDSTIL (Dicker, kräftigere Farbe) --- */
 .glass-link-button {
   position: relative;
   display: flex;
@@ -349,8 +349,8 @@ p {
   gap: 10px;
   flex: 1 1 0;
   min-width: 185px;
-  min-height: 46px; /* NEU: Macht die Buttons dicker */
-  padding: 10px 16px 10px 10px; /* NEU: Mehr Innenabstand */
+  min-height: 46px;
+  padding: 10px 16px 10px 10px;
   font-size: 13.5px;
   font-weight: 500;
   color: #ffffff;
@@ -359,8 +359,8 @@ p {
   border-radius: 9999px;
   overflow: hidden;
   
-  /* NEU: Farbe stark transparent (15%) */
-  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 15%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 2%, transparent) 100%);
+  /* ANGEPASST: Deckkraft von 15% auf 40% erhöht → Farbe deutlich sichtbar */
+  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 40%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 8%, transparent) 100%);
   
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -385,9 +385,9 @@ p {
   pointer-events: none;
 }
 
-/* Hover-Effekt mit stärkerer Transparenz (30%) */
+/* ANGEPASST: Hover-Deckkraft 65% → Farbe leuchtet deutlich auf */
 .glass-link-button:hover {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 30%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 10%, transparent) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 65%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 20%, transparent) 100%);
   transform: translateY(-2px) scale(1.015);
   box-shadow: 0 12px 26px rgba(0,0,0,0.3), inset 0 1.5px 1.5px rgba(255,255,255,0.75);
 }
@@ -398,7 +398,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px; /* Leicht vergrößert */
+  width: 30px;
   height: 30px;
   border-radius: 50%;
   background: rgba(255,255,255,0.14);
@@ -422,11 +422,10 @@ p {
 .folder-wrapper {
   display: flex;
   flex-direction: column;
-  flex: 1 1 185px; /* NEU: Verhält sich im Grid wie ein normaler Button */
+  flex: 1 1 185px;
   min-width: 185px;
 }
 
-/* NEU: Wenn Ordner offen, nimmt er die volle Breite ein (verhindert kaputtes Grid) */
 .folder-wrapper.open {
   flex: 1 1 100%;
   width: 100%;
@@ -439,7 +438,7 @@ p {
 
 .folder-header {
   width: 100%;
-  flex: none; /* Verhindert, dass der Header innerhalb des Wrappers gestaucht wird */
+  flex: none;
 }
 
 .folder-arrow {
@@ -469,17 +468,16 @@ p {
   padding-top: 8px;
 }
 
-/* --- BUTTONS IM ORDNER (Auch dicker & schön transparent) --- */
+/* ANGEPASST: Buttons im Ordner bekommen auch 30% Farbe statt 10% */
 .folder-inner .glass-link-button {
-  flex: none; /* Verhindert unschönes Strecken im Ordner */
+  flex: none;
   width: 100%;
-  /* Etwas dunklere/transparentere Farbe für die Unter-Buttons */
-  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 10%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 1%, transparent) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 30%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 5%, transparent) 100%);
   box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
 }
 
 .folder-inner .glass-link-button:hover {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 25%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 5%, transparent) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 55%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 15%, transparent) 100%);
 }
 
 /* ===================== LYRICS ===================== */
