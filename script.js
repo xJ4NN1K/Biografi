@@ -246,7 +246,14 @@ function createSkinIframe() {
 
   try { skinOrigin = new URL(skinFrame.src, document.baseURI).origin; } catch (_) {}
 
-  glassFrame.appendChild(skinFrame);
+  // ÄNDERUNG: Das iframe wird jetzt in den .skinview-container eingefügt, 
+  // damit es nicht mehr in der Box festhängt und die CSS-Positionierung greift.
+  const skinContainer = document.querySelector('.skinview-container');
+  if (skinContainer) {
+    skinContainer.appendChild(skinFrame);
+  } else {
+    glassFrame.appendChild(skinFrame);
+  }
   usingIframe = true;
 
   // Auf "viewframe:ready" warten
