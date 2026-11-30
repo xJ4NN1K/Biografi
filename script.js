@@ -112,10 +112,8 @@ PROFILE_CONFIG.links.forEach(link => {
   const iconKey = (link.icon || "").trim();
 
   if (SVG_ICONS[iconKey]) {
-    // 1) Bekannter SVG-Key
     iconWrap.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${SVG_ICONS[iconKey]}</svg>`;
   } else if (iconKey.startsWith("/") || iconKey.startsWith("http")) {
-    // 2) Bildpfad oder Bild-URL
     const img = document.createElement("img");
     img.src = iconKey;
     img.alt = "";
@@ -126,7 +124,6 @@ PROFILE_CONFIG.links.forEach(link => {
     };
     iconWrap.appendChild(img);
   } else {
-    // 3) Fallback
     iconWrap.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${SVG_ICONS.link}</svg>`;
   }
 
@@ -174,7 +171,7 @@ profileImg.onerror = function () {
 // ===================== SKIN VIEWER (iframe + postMessage) =====================
 const SKIN_API_BASE = "https://nrc-skin-view-api.fly.dev/";
 
-// Defaults – werden von PROFILE_CONFIG.skinViewer überschrieben (falls vorhanden)
+// Defaults – smooth wurde entfernt
 const skinCfg = Object.assign({
   player:     "_j4nn1k",
   rotation:   -30.25217158290741,
@@ -216,7 +213,6 @@ let skinReady  = false;
 let skinOrigin = "";
 let usingIframe = false;
 
-// Mauszeiger-Highlight im Glass-Frame (bleibt erhalten)
 if (glassFrame) {
   glassFrame.addEventListener('mousemove', (e) => {
     const rect = glassFrame.getBoundingClientRect();
@@ -230,9 +226,16 @@ if (glassFrame) {
 function createSkinIframe() {
   if (!glassFrame) return;
 
+  const skinContainer = document.querySelector('.skinview-container');
+  if (!skinContainer) return;
+
   // Alte <img>-Layer verstecken
   if (skinIdle)  skinIdle.style.display  = "none";
   if (skinEmote) skinEmote.style.display = "none";
+
+  // WICHTIG: Falls sich noch ein alter iframe in der glassFrame befindet, entfernen
+  const oldFrame = document.getElementById("skinViewFrame");
+  if (oldFrame) oldFrame.remove();
 
   skinFrame = document.createElement("iframe");
   skinFrame.id = "skinViewFrame";
@@ -246,28 +249,19 @@ function createSkinIframe() {
 
   try { skinOrigin = new URL(skinFrame.src, document.baseURI).origin; } catch (_) {}
 
-  // ÄNDERUNG: Das iframe wird jetzt in den .skinview-container eingefügt, 
-  // damit es nicht mehr in der Box festhängt und die CSS-Positionierung greift.
-  const skinContainer = document.querySelector('.skinview-container');
-  if (skinContainer) {
-    skinContainer.appendChild(skinFrame);
-  } else {
-    glassFrame.appendChild(skinFrame);
-  }
+  // WICHTIG: In den richtigen Container einfügen, damit CSS greift!
+  skinContainer.appendChild(skinFrame); 
   usingIframe = true;
 
-  // Auf "viewframe:ready" warten
   window.addEventListener("message", (e) => {
     if (skinOrigin && e.origin !== skinOrigin) return;
     const d = e.data || {};
     if (d.type === "viewframe:ready") {
       skinReady = true;
-      // Aktuellen Zustand direkt synchronisieren
       updateBaseSkin();
     }
   });
 
-  // Pointer-Events für headfollow weiterreichen
   window.addEventListener("pointermove", (e) => {
     if (!skinReady || !skinFrame || !skinFrame.contentWindow || !skinOrigin) return;
     const b = skinFrame.getBoundingClientRect();
@@ -279,7 +273,6 @@ function createSkinIframe() {
     }, skinOrigin);
   }, { passive: true });
 
-  // Fallback nach 6 Sekunden, falls viewframe:ready nicht kommt
   setTimeout(() => {
     if (!skinReady) {
       console.warn("ViewFrame nicht ready – Fallback auf statisches Render-Bild.");
@@ -318,7 +311,6 @@ const STATUS_MAP = {
 function triggerEmote(emoteName, duration = 4000) {
   const safeEmote = emoteName ? emoteName.toLowerCase().replace(/\s+/g, "") : "launcheridle";
 
-  // Bereits aktiv? Timer nur verlängern
   if (currentEmoteName === safeEmote && emoteTimeout) {
     if (duration !== 9999999) {
       clearTimeout(emoteTimeout);
@@ -335,7 +327,6 @@ function triggerEmote(emoteName, duration = 4000) {
       headFollow: skinCfg.headfollow
     });
   } else if (skinIdle) {
-    // Fallback: statisches Render mit Emote-Pose
     skinIdle.src = `${SKIN_API_BASE}render/${skinCfg.player}?emote=${encodeURIComponent(safeEmote)}&format=webp&cosmetics=true`;
   }
 
@@ -376,7 +367,6 @@ function startIdleTimer() {
 }
 
 function updateBaseSkin() {
-  // Musik läuft → Vibe-Emote
   if (isMusicPlayingState) {
     if (idleTimer) clearTimeout(idleTimer);
     const vibe = PROFILE_CONFIG.emotes.musicVibes[
@@ -386,7 +376,6 @@ function updateBaseSkin() {
     return;
   }
 
-  // Nachtzeit → Schlafen
   const hour = new Date().getHours();
   const isNight = (hour >= PROFILE_CONFIG.nightTime.start || hour < PROFILE_CONFIG.nightTime.end);
 
