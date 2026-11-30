@@ -70,8 +70,8 @@ body {
 /* NEU: Sanfte Schwebe-Animation für den Skin */
 .skinview-container {
   position: absolute;
-  top: -230px; /* Angepasst für die obere Ecke */
-  right: -60px; /* Angepasst für die obere Ecke */
+  top: -220px; /* Perfekt für die obere rechte Ecke */
+  right: -60px; /* Perfekt für die obere rechte Ecke */
   width: 420px;
   height: 560px;
   z-index: 4;
