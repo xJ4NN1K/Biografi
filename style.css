@@ -47,7 +47,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.45; /* ANGEPASST: war 0.85 → jetzt deutlich dezenter */
+  opacity: 0.45;
   animation: float 14s infinite ease-in-out alternate;
 }
 .orb-1 { width: 450px; height: 450px; background: linear-gradient(135deg, #007aff, #5856d6); top: 15%; left: 25%; }
@@ -121,10 +121,10 @@ body {
   border-radius: 46px;
   corner-shape: squircle;
   overflow: hidden;
-  background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08) 70%, rgba(255,255,255,0.02) 100%); /* ANGEPASST: noch transparenter */
-  backdrop-filter: blur(40px) saturate(150%) contrast(105%); /* ANGEPASST: klarer, weniger Sättigung */
+  background: linear-gradient(145deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.08) 70%, rgba(255,255,255,0.02) 100%);
+  backdrop-filter: blur(40px) saturate(150%) contrast(105%);
   -webkit-backdrop-filter: blur(40px) saturate(150%) contrast(105%);
-  box-shadow: 0 35px 70px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -2px 6px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.06), 0 0 40px rgba(255,255,255,0.04); /* ANGEPASST: innerer Glow dezenter */
+  box-shadow: 0 35px 70px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -2px 6px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,255,255,0.06), 0 0 40px rgba(255,255,255,0.04);
   transition: box-shadow 0.4s ease;
   transform: translateZ(0);
   will-change: backdrop-filter, transform;
@@ -319,37 +319,38 @@ p {
 }
 
 /* ===================== LINKS & LAYOUT ===================== */
-.links-container {
-  width: 100%;
-}
+.links-container { width: 100%; }
 
+/* ==== GRID MODE (Nebeneinander) — nutzt CSS Grid statt Flex ==== */
 .links-container.layout-grid {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 10px;
 }
 
+/* ==== COLUMN MODE (Untereinander) ==== */
 .links-container.layout-column {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.layout-column .glass-link-button,
-.layout-column .folder-wrapper {
+/* Buttons & Ordner sollen in beiden Layouts die volle Zellenbreite ausfüllen */
+.links-container.layout-grid > .glass-link-button,
+.links-container.layout-grid > .folder-wrapper,
+.links-container.layout-column > .glass-link-button,
+.links-container.layout-column > .folder-wrapper {
   width: 100%;
+  min-width: 0;
 }
 
-/* --- BUTTON GRUNDSTIL (Dicker, kräftigere Farbe) --- */
+/* --- BUTTON GRUNDSTIL --- */
 .glass-link-button {
   position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1 1 0;
-  min-width: 185px;
-  min-height: 46px;
+  min-height: 48px;
   padding: 10px 16px 10px 10px;
   font-size: 13.5px;
   font-weight: 500;
@@ -358,10 +359,7 @@ p {
   white-space: nowrap;
   border-radius: 9999px;
   overflow: hidden;
-  
-  /* ANGEPASST: Deckkraft von 15% auf 40% erhöht → Farbe deutlich sichtbar */
   background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 40%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 8%, transparent) 100%);
-  
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   box-shadow: 0 8px 20px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.55);
@@ -385,7 +383,6 @@ p {
   pointer-events: none;
 }
 
-/* ANGEPASST: Hover-Deckkraft 65% → Farbe leuchtet deutlich auf */
 .glass-link-button:hover {
   background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 65%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 20%, transparent) 100%);
   transform: translateY(-2px) scale(1.015);
@@ -413,36 +410,70 @@ p {
 }
 
 .btn-icon svg { width: 16px; height: 16px; fill: #ffffff; }
-.btn-label { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
-.btn-dot { opacity: 0.65; }
-.btn-arrow { margin-left: auto; width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; transition: transform 0.28s ease, opacity 0.28s ease; }
+
+/* Text nicht mehr abschneiden → keine overflow/ellipsis mehr */
+.btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btn-dot { opacity: 0.65; flex-shrink: 0; }
+.btn-arrow {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
 .glass-link-button:hover .btn-arrow { opacity: 1; transform: translateX(3px); }
 
 /* ===================== FOLDER STYLES ===================== */
 .folder-wrapper {
   display: flex;
   flex-direction: column;
-  flex: 1 1 185px;
-  min-width: 185px;
+  border-radius: 9999px;
+  transition: border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Wenn Ordner offen → abgerundeter Container statt Pillen-Form */
 .folder-wrapper.open {
-  flex: 1 1 100%;
-  width: 100%;
+  border-radius: 28px;
 }
 
-.layout-column .folder-wrapper {
-  width: 100%;
-  flex: 1 1 100%;
+/* Im Grid: geöffnete Ordner spannen die volle Breite */
+.links-container.layout-grid > .folder-wrapper.open {
+  grid-column: 1 / -1;
 }
 
 .folder-header {
   width: 100%;
   flex: none;
+  transition: border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wenn offen → Header unten abrunden für saubere Verbindung */
+.folder-wrapper.open .folder-header {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .folder-arrow {
   transform: rotate(0deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 
 .folder-wrapper.open .folder-arrow {
@@ -453,7 +484,7 @@ p {
 .folder-content {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .folder-wrapper.open .folder-content {
@@ -465,13 +496,23 @@ p {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 8px;
+  padding-left: 14px;
+  padding-right: 6px;
 }
 
-/* ANGEPASST: Buttons im Ordner bekommen auch 30% Farbe statt 10% */
+/* Spacing über der ersten Karte (funktioniert auch bei 0-Höhe) */
+.folder-inner > .glass-link-button:first-child {
+  margin-top: 10px;
+}
+/* Spacing unter der letzten Karte */
+.folder-inner > .glass-link-button:last-child {
+  margin-bottom: 12px;
+}
+
+/* Buttons im Ordner: leicht transparente Basis-Farbe */
 .folder-inner .glass-link-button {
-  flex: none;
   width: 100%;
+  flex: 0 0 auto;
   background: linear-gradient(135deg, color-mix(in srgb, var(--btn-color, #ffffff) 30%, transparent) 0%, color-mix(in srgb, var(--btn-color, #ffffff) 5%, transparent) 100%);
   box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
 }
@@ -577,9 +618,10 @@ p {
   .avatar-container { width: 180px; height: 180px; top: -90px; }
   .discord-status-dot { width: 32px; height: 32px; }
   .liquid-glass-frame { padding: 118px 42px 46px 42px; border-radius: 52px; }
-  .glass-link-button { font-size: 15.5px; min-height: 54px; padding: 12px 20px 12px 12px; }
+  .glass-link-button { font-size: 15.5px; min-height: 56px; padding: 12px 20px 12px 12px; }
   .btn-icon { width: 34px; height: 34px; }
   .btn-icon svg { width: 18px; height: 18px; }
+  .links-container.layout-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .rpc-card { max-width: 520px; padding: 12px 16px; }
   .rpc-artwork { width: 52px; height: 52px; }
   .rpc-title { font-size: 15px; }
@@ -609,8 +651,7 @@ p {
   .main-content { max-width: 100%; }
   .liquid-glass-frame { border-radius: 32px; background: #121520; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
   .skinview-container { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
-  .links-container.layout-grid .glass-link-button { flex: 1 1 100%; min-width: 0; }
-  .links-container.layout-grid .folder-wrapper { flex: 1 1 100%; min-width: 0; }
+  .links-container.layout-grid { grid-template-columns: 1fr; }
   .lyrics-wrapper.active { margin-top: 18px; }
   .lyrics-card { padding: 16px 18px; border-radius: 22px; backdrop-filter: none; -webkit-backdrop-filter: none; background: #121520;}
   .lyrics-text { font-size: 13px; }
@@ -633,9 +674,13 @@ p {
   h1 { font-size: 26px; margin-bottom: 12px; }
   p { font-size: 14.5px; }
   .rpc-card { max-width: 100%; margin-bottom: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,0.08); }
-  .links-container { flex-direction: column; gap: 10px; }
-  .glass-link-button { flex: 1 1 100%; min-width: 0; width: 100%; padding: 12px 16px 12px 12px; font-size: 14px; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .folder-wrapper { width: 100%; flex: 1 1 100%; }
+  .links-container.layout-grid,
+  .links-container.layout-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .glass-link-button { padding: 12px 16px 12px 12px; font-size: 14px; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .btn-icon { width: 32px; height: 32px; }
   .btn-icon svg { width: 16px; height: 16px; }
   .lyrics-wrapper.active { margin-top: 20px; }
@@ -654,7 +699,7 @@ p {
   .liquid-glass-frame { padding: 76px 18px 26px; border-radius: 30px; }
   h1 { font-size: 23px; }
   p { font-size: 13.5px; }
-  .glass-link-button { font-size: 13px; padding: 10px 14px 10px 10px; min-height: 44px; }
+  .glass-link-button { font-size: 13px; padding: 10px 14px 10px 10px; min-height: 46px; }
   .btn-icon { width: 28px; height: 28px; }
   .btn-icon svg { width: 14px; height: 14px; }
   .lyrics-text { font-size: 12.5px; }
