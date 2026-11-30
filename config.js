@@ -1,4 +1,3 @@
-
 const PROFILE_CONFIG = {
 
   discordId: "1164660336578797690",
@@ -10,7 +9,8 @@ const PROFILE_CONFIG = {
   // NEU: "grid" = nebeneinander, "column" = untereinander
   layout: "grid", 
   
-  // Deine Links & Ordner
+  // Deine Links
+  // Hinweis im Hinterkopf: Ordner-Einträge nutzen `folder: true`, `color` und ein verschachteltes `links: [...]`-Array.
   links: [
     {
       name: "YouTube",
@@ -27,24 +27,27 @@ const PROFILE_CONFIG = {
       color: "#9146ff" // Lila Tönung für Twitch
     },
     {
-      // NEU: Ein Ordner!
-      name: "Meine Projekte",
-      icon: "folder",
-      folder: true, // Markiert es als Ordner
-      color: "#3ba55d", // Grüne Tönung für den Ordner
-      links: [ // Die Links im Ordner
-        {
-          name: "GitHub",
-          subName: "xJ4NN1K",
-          url: "https://github.com/xJ4NN1K",
-          icon: "github"
-        },
-        {
-          name: "NoRisk Skin View",
-          url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
-          icon: "NRCSkinView"
-        }
-      ]
+      name: "GitHub",
+      subName: "xJ4NN1K",
+      url: "https://github.com/xJ4NN1K",
+      icon: "github"
+    },
+    {
+      name: "NoRisk Skin View",
+      url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
+      icon: "NRCSkinView"
+    },
+    {
+      name: "Modrinth",
+      subName: "j4nn1k",
+      url: "https://modrinth.com/user/j4nn1k",
+      icon: "modrinth"
+    },
+    {
+      name: "CurseForge",
+      subName: "j4nn1k",
+      url: "https://www.curseforge.com/members/j4nn1k/projects",
+      icon: "curseforge"
     },
     {
       name: "Streamelements",
