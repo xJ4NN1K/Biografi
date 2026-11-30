@@ -6,7 +6,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Zentriert alles perfekt in der Mitte */
+  justify-content: center;
   align-items: center;
   background-color: #090a0f;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -15,7 +15,6 @@ body {
   padding: 20px;
 }
 
-/* Haupt-Wrapper, damit Box & Lyrics zusammen zentriert werden */
 .main-content {
   display: flex;
   flex-direction: column;
@@ -67,11 +66,11 @@ body {
   margin-top: 65px;
 }
 
-/* NEU: Sanfte Schwebe-Animation für den Skin */
+/* HIER SIND DIE KORREKTEN WERTE FÜR DIE ECKE */
 .skinview-container {
   position: absolute;
-  top: -220px; /* Perfekt für die obere rechte Ecke */
-  right: -60px; /* Perfekt für die obere rechte Ecke */
+  top: -280px;
+  right: -140px;
   width: 420px;
   height: 560px;
   z-index: 4;
@@ -397,7 +396,7 @@ p {
 
 .lyrics-wrapper {
   display: grid;
-  grid-template-rows: 0fr; /* Zaubertrick: Startet mit Höhe 0 */
+  grid-template-rows: 0fr;
   width: 100%;
   opacity: 0;
   transform: translateY(15px);
@@ -411,7 +410,7 @@ p {
 }
 
 .lyrics-wrapper.active {
-  grid-template-rows: 1fr; /* Öffnet sich auf die volle Höhe */
+  grid-template-rows: 1fr;
   opacity: 1;
   transform: translateY(0);
   margin-top: 24px;
@@ -420,7 +419,7 @@ p {
 
 .lyrics-inner {
   overflow: hidden;
-  padding: 4px; /* Damit der Schatten nicht abgeschnitten wird */
+  padding: 4px;
   margin: -4px;
 }
 
@@ -517,7 +516,7 @@ p {
 /* ===================== RESPONSIVE ===================== */
 @media (min-width: 2200px) {
   .main-content { max-width: 900px; }
-  .skinview-container { top: -280px; right: -110px; transform: scale(1.3) translateZ(0); animation: none; }
+  .skinview-container { top: -330px; right: -190px; transform: scale(1.3) translateZ(0); animation: none; }
   h1 { font-size: 36px; }
   p { font-size: 18px; }
   .avatar-container { width: 180px; height: 180px; top: -90px; }
@@ -538,18 +537,18 @@ p {
 
 @media (min-width: 1600px) and (max-width: 2199px) {
   .main-content { max-width: 800px; }
-  .skinview-container { top: -250px; right: -80px; transform: scale(1.1) translateZ(0); }
+  .skinview-container { top: -300px; right: -160px; transform: scale(1.1) translateZ(0); }
 }
 
-@media (max-width: 1100px) { .skinview-container { top: -205px; right: -30px; transform: scale(0.85) translateZ(0); } }
-@media (max-width: 900px) { .skinview-container { top: -185px; right: -10px; transform: scale(0.72) translateZ(0); } }
+@media (max-width: 1100px) { .skinview-container { top: -255px; right: -80px; transform: scale(0.85) translateZ(0); } }
+@media (max-width: 900px) { .skinview-container { top: -235px; right: -30px; transform: scale(0.72) translateZ(0); } }
 
 @media (max-width: 740px) and (orientation: landscape) {
   body { padding: 20px; }
   .liquid-bg { display: none; }
   .main-content { max-width: 100%; }
   .liquid-glass-frame { border-radius: 32px; background: #121520; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-  .skinview-container { top: -150px; right: -20px; transform: scale(0.6) translateZ(0); }
+  .skinview-container { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
   .glass-link-button { flex: 1 1 100%; min-width: 0; }
   .links-container { gap: 8px; }
   .lyrics-wrapper.active { margin-top: 18px; }
