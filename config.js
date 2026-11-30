@@ -8,7 +8,7 @@ const PROFILE_CONFIG = {
 
   description: "Hey, Willkommen auf meine Biografie-page :)",
 
-  customAvatarUrl: "https://media.discordapp.net/attachments/1383143950671544511/1575903636452548799/logo.png?ex=6b0afa21&is=6b09a8a1&hm=d50006bb5d1b955b9cb30d01d9b4e097b89d6507b8cdd12bd964b356ad4f3088&format=webp&quality=lossless&width=768&height=768",
+  customAvatarUrl: "https://avatars.githubusercontent.com/u/296623884?v=4",
 
   links: [
     {
