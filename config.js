@@ -1,6 +1,3 @@
-// ==========================================
-// HIER KANNST DU ALLES EINSTELLEN
-// ==========================================
 
 const PROFILE_CONFIG = {
 
@@ -9,39 +6,55 @@ const PROFILE_CONFIG = {
   description: "Hey, Willkommen auf meine Biografie-page :)",
 
   customAvatarUrl: "https://avatars.githubusercontent.com/u/296623884?v=4",
-
+  
+  // NEU: "grid" = nebeneinander, "column" = untereinander
+  layout: "grid", 
+  
+  // Deine Links & Ordner
   links: [
     {
       name: "YouTube",
       subName: "J4NN1KK",
       url: "https://www.youtube.com/@J4NN1KK",
-      icon: "youtube"
+      icon: "youtube",
+      color: "#ff0000" // Rote Tönung für YouTube
     },
     {
       name: "Twitch",
       subName: "zxjxnnik",
       url: "https://www.twitch.tv/zxjxnnik",
-      icon: "twitch"
+      icon: "twitch",
+      color: "#9146ff" // Lila Tönung für Twitch
     },
     {
-      name: "GitHub",
-      subName: "xJ4NN1K",
-      url: "https://github.com/xJ4NN1K",
-      icon: "github"
-    },
-    {
-      name: "NoRisk Skin View",
-      subName: "",
-      url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
-      icon: "/icons/NRCSkinView.png"
+      // NEU: Ein Ordner!
+      name: "Meine Projekte",
+      icon: "folder",
+      folder: true, // Markiert es als Ordner
+      color: "#3ba55d", // Grüne Tönung für den Ordner
+      links: [ // Die Links im Ordner
+        {
+          name: "GitHub",
+          subName: "xJ4NN1K",
+          url: "https://github.com/xJ4NN1K",
+          icon: "github"
+        },
+        {
+          name: "NoRisk Skin View",
+          url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
+          icon: "NRCSkinView"
+        }
+      ]
     },
     {
       name: "Streamelements",
       subName: "Donate",
       url: "https://streamelements.com/j4nn1kk/tip",
-      icon: "streamelements"
+      icon: "streamelements",
+      color: "#ff9500" // Orange Tönung
     }
   ],
+  
 
   emotes: {
     musicVibes: [
