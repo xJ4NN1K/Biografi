@@ -68,9 +68,6 @@ body {
 
 /* ============================================================
    SKIN VIEWER CONTAINER
-   - positioniert das Element (top/right)
-   - skalieren per Media Queries (transform: scale)
-   - KEINE Animation mehr hier! (sonst werden die Media Queries überschrieben)
    ============================================================ */
 .skinview-container {
   position: absolute;
@@ -85,7 +82,6 @@ body {
   will-change: transform;
 }
 
-/* Die eigentliche Schwebe-Animation liegt jetzt auf den Iframes */
 .skinview-container > iframe {
   position: absolute;
   top: 0;
@@ -105,7 +101,6 @@ body {
   100% { transform: translateY(-15px) scale(1.02); }
 }
 
-/* Iframe Fade-Übergang (Idle / Emote) */
 .skinview-iframe {
   transition: opacity 0.6s ease-in-out;
 }
@@ -323,11 +318,28 @@ p {
   text-overflow: ellipsis;
 }
 
+/* ===================== LINKS & LAYOUT ===================== */
 .links-container {
+  width: 100%;
+}
+
+/* NEU: Layout Grid (Nebeneinander) */
+.links-container.layout-grid {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* NEU: Layout Column (Untereinander) */
+.links-container.layout-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.layout-column .glass-link-button,
+.layout-column .folder-wrapper {
   width: 100%;
 }
 
@@ -346,12 +358,16 @@ p {
   white-space: nowrap;
   border-radius: 9999px;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%);
+  /* NEU: Nutzt die Custom-Farbe, falls gesetzt */
+  background: linear-gradient(135deg, var(--btn-color, rgba(255,255,255,0.18)) 0%, rgba(255,255,255,0.06) 100%);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   box-shadow: 0 8px 20px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.55);
   transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   transform: translateZ(0);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .glass-link-button::after {
@@ -368,7 +384,7 @@ p {
 }
 
 .glass-link-button:hover {
-  background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
+  background: linear-gradient(135deg, var(--btn-color, rgba(255,255,255,0.28)) 0%, rgba(255,255,255,0.12) 100%);
   transform: translateY(-2px) scale(1.015);
   box-shadow: 0 12px 26px rgba(0,0,0,0.3), inset 0 1.5px 1.5px rgba(255,255,255,0.75);
 }
@@ -399,6 +415,59 @@ p {
 .btn-arrow { margin-left: auto; width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; transition: transform 0.28s ease, opacity 0.28s ease; }
 .glass-link-button:hover .btn-arrow { opacity: 1; transform: translateX(3px); }
 
+/* ===================== FOLDER STYLES ===================== */
+.folder-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 185px;
+}
+
+/* In Column-Ansicht volle Breite */
+.layout-column .folder-wrapper {
+  width: 100%;
+}
+
+.folder-header {
+  width: 100%;
+}
+
+.folder-arrow {
+  transform: rotate(0deg);
+}
+
+.folder-wrapper.open .folder-arrow {
+  transform: rotate(90deg);
+  opacity: 1;
+}
+
+.folder-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-wrapper.open .folder-content {
+  grid-template-rows: 1fr;
+}
+
+.folder-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+/* Kleiner Einzug für die Links im Ordner */
+.folder-inner .glass-link-button {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+}
+.folder-inner .glass-link-button:hover {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+}
+
 /* ===================== LYRICS ===================== */
 @property --read-p {
   syntax: '<number>';
@@ -413,10 +482,7 @@ p {
   opacity: 0;
   transform: translateY(15px);
   pointer-events: none;
-  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              opacity 0.5s ease, 
-              transform 0.5s ease, 
-              margin-top 0.5s ease;
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease, transform 0.5s ease, margin-top 0.5s ease;
   margin-top: 0;
   z-index: 2;
 }
@@ -429,11 +495,7 @@ p {
   pointer-events: auto;
 }
 
-.lyrics-inner {
-  overflow: hidden;
-  padding: 4px;
-  margin: -4px;
-}
+.lyrics-inner { overflow: hidden; padding: 4px; margin: -4px; }
 
 .lyrics-card {
   position: relative;
@@ -473,46 +535,15 @@ p {
 }
 .lyrics-header svg { width: 14px; height: 14px; fill: currentColor; }
 
-.lyrics-text {
-  position: relative;
-  font-size: 14.5px;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.9);
-  padding: 0;
-}
-.lyrics-text.synced {
-  --line-h: 48px;
-  height: calc(var(--line-h) * 4);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%);
-}
+.lyrics-text { position: relative; font-size: 14.5px; text-align: center; color: rgba(255, 255, 255, 0.9); padding: 0; }
+.lyrics-text.synced { --line-h: 48px; height: calc(var(--line-h) * 4); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%); }
 .lyrics-lines { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 
-.lyrics-text:not(.synced) {
-  white-space: pre-line;
-  max-height: 280px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.2) transparent;
-  padding-right: 6px;
-}
+.lyrics-text:not(.synced) { white-space: pre-line; max-height: 280px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; padding-right: 6px; }
 .lyrics-text:not(.synced)::-webkit-scrollbar { width: 4px; }
 .lyrics-text:not(.synced)::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
 
-.lyric-line {
-  display: block;
-  min-height: var(--line-h);
-  line-height: 1.5;
-  padding: 6px 12px;
-  white-space: normal;
-  word-wrap: break-word;
-  overflow: hidden;
-  color: rgba(255, 255, 255, 0.25);
-  font-weight: 500;
-  font-size: 14.5px;
-  transition: color 0.3s ease, font-size 0.3s ease;
-}
+.lyric-line { display: block; min-height: var(--line-h); line-height: 1.5; padding: 6px 12px; white-space: normal; word-wrap: break-word; overflow: hidden; color: rgba(255, 255, 255, 0.25); font-weight: 500; font-size: 14.5px; transition: color 0.3s ease, font-size 0.3s ease; }
 
 .lyric-line.active {
   --read-p: 0;
@@ -566,8 +597,8 @@ p {
   .main-content { max-width: 100%; }
   .liquid-glass-frame { border-radius: 32px; background: #121520; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
   .skinview-container { top: -200px; right: -40px; transform: scale(0.6) translateZ(0); }
-  .glass-link-button { flex: 1 1 100%; min-width: 0; }
-  .links-container { gap: 8px; }
+  .links-container.layout-grid .glass-link-button { flex: 1 1 100%; min-width: 0; }
+  .links-container.layout-grid .folder-wrapper { flex: 1 1 100%; min-width: 0; }
   .lyrics-wrapper.active { margin-top: 18px; }
   .lyrics-card { padding: 16px 18px; border-radius: 22px; backdrop-filter: none; -webkit-backdrop-filter: none; background: #121520;}
   .lyrics-text { font-size: 13px; }
@@ -592,6 +623,7 @@ p {
   .rpc-card { max-width: 100%; margin-bottom: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,0.08); }
   .links-container { flex-direction: column; gap: 10px; }
   .glass-link-button { flex: 1 1 100%; min-width: 0; width: 100%; padding: 10px 16px 10px 10px; font-size: 14px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,0.08); }
+  .folder-wrapper { width: 100%; flex: 1 1 100%; }
   .btn-icon { width: 30px; height: 30px; }
   .btn-icon svg { width: 16px; height: 16px; }
   .lyrics-wrapper.active { margin-top: 20px; }
