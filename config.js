@@ -34,7 +34,7 @@ const PROFILE_CONFIG = {
     },
     {
       name: "NoRisk Skin View",
-      url: "https://nrc-skin-view-api.fly.dev/?player=_j4nn1k",
+      url: "https://nrc-skinview.j4nn1k.workers.dev/?player=_j4nn1k",
       icon: "NRCSkinView"
     },
     {
