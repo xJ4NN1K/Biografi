@@ -33,8 +33,8 @@ const PROFILE_CONFIG = {
       icon: "github"
     },
     {
-      name: "NoRisk Skin View",
-      url: "https://nrc-skinview.j4nn1k.workers.dev/?player=_j4nn1k",
+      name: "ViewNRC",
+      url: "https://viewnrc.j4nn1k.workers.dev/",
       icon: "NRCSkinView"
     },
     {
