@@ -237,7 +237,7 @@ profileImg.onerror = function () {
 };
 
 // ===================== SKIN VIEWER (iframe + postMessage) =====================
-const SKIN_API_BASE = "https://nrc-skinview.j4nn1k.workers.dev/";
+const SKIN_API_BASE = "https://viewnrc.j4nn1k.workers.dev/skinview";
 
 const skinCfg = Object.assign({
   player:     "_j4nn1k",
